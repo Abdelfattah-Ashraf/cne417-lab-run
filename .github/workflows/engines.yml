@@ -30,18 +30,11 @@ jobs:
           echo 'IyBDTkU0MTcgbWluaW1hbCBzbm9ydC5jb25mIGZvciB0aGUgVWJ1bnR1IHNlbnNvcgp2YXIgSE9NRV9ORVQgMTAuMTAuMTAuMC8yNAp2YXIgRVhURVJOQUxfTkVUICEkSE9NRV9ORVQKdmFyIFJVTEVfUEFUSCAvZXRjL3Nub3J0L3J1bGVzCnZhciBTT19SVUxFX1BBVEggL2V0Yy9zbm9ydC9zb19ydWxlcwp2YXIgUFJFUFJPQ19SVUxFX1BBVEggL2V0Yy9zbm9ydC9wcmVwcm9jX3J1bGVzCnZhciBXSElURV9MSVNUX1BBVEggL2V0Yy9zbm9ydC9ydWxlcwp2YXIgQkxBQ0tfTElTVF9QQVRIIC9ldGMvc25vcnQvcnVsZXMKY29uZmlnIGRpcmVjdGl2ZTogaW5jbHVkZSAvZXRjL3Nub3J0L3Nub3J0X2RlZmF1bHRzLmNvbmYKZHluYW1pY3ByZXByb2Nlc3NvciBkaXJlY3RvcnkgL3Vzci9saWIvc25vcnRfZHluYW1pY3ByZXByb2Nlc3Nvci8KZHluYW1pY2VuZ2luZSAvdXNyL2xpYi9zbm9ydF9keW5hbWljZW5naW5lL2xpYnNmX2VuZ2luZS5zbwpwcmVwcm9jZXNzb3Igc3RyZWFtNV9nbG9iYWw6IG1heF90Y3AgODE5MiwgdHJhY2tfdGNwIHllcywgdHJhY2tfdWRwIHllcywgdHJhY2tfaWNtcCBubwpwcmVwcm9jZXNzb3Igc3RyZWFtNV90Y3A6IHBvbGljeSBmaXJzdCwgdXNlX3N0YXRpY19mb290cHJpbnRfc2l6ZXMKcHJlcHJvY2Vzc29yIHN0cmVhbTVfdWRwOiBpZ25vcmVfYW55X3J1bGVzCnByZXByb2Nlc3NvciBzZnBvcnRzY2FuOiBwcm90byB7IGFsbCB9IG1lbWNhcCB7IDEwMDAwMDAwIH0gc2Nhbl90eXBlIHsgYWxsIH0KaW5jbHVkZSAkUlVMRV9QQVRIL2xvY2FsLnJ1bGVzCmluY2x1ZGUgJFJVTEVfUEFUSC9zY2FuLnJ1bGVzCmluY2x1ZGUgdGhyZXNob2xkLmNvbmYK' | base64 -d | sudo tee /etc/snort/snort.conf > /dev/null
           sudo touch /etc/snort/threshold.conf
           sudo cp /etc/snort/rules/local.rules /etc/snort/rules/scan.rules /etc/suricata/rules/
-          sudo python3 - <<'PY2'
-import re
-p='/etc/suricata/suricata.yaml'; s=open(p).read()
-s=s.replace('default-rule-path: /var/lib/suricata/rules','default-rule-path: /etc/suricata/rules')
-s=re.sub(r'rule-files:\n(?:\s*-\s*\S+\n)+','rule-files:\n  - local.rules\n  - scan.rules\n',s,count=1)
-open(p,'w').write(s)
-print('yaml patched')
-PY2
+          sudo python3 -c "import re;p='/etc/suricata/suricata.yaml';s=open(p).read();s=s.replace('default-rule-path: /var/lib/suricata/rules','default-rule-path: /etc/suricata/rules');s=re.sub(r'rule-files:\\n(?:\\s*-\\s*\\S+\\n)+','rule-files:\\n  - local.rules\\n  - scan.rules\\n',s,count=1);open(p,'w').write(s);print('suricata.yaml patched')"
           echo 'bW9kdWxlIENORTQxN1A0OwpleHBvcnQgewogIHJlZGVmIGVudW0gTm90aWNlOjpUeXBlICs9IHsKICAgIExhYl9CYWNrZG9vcl9Qb3J0LAogICAgTGFiX1JldmVyc2VfU2hlbGxfT3V0LAogICAgTGFiX1BlcnNpc3RlbnRfQ2hhbm5lbCwKICAgIExhYl9FeGZpbF9PdXQKICB9Owp9CmV2ZW50IGNvbm5lY3Rpb25fZXN0YWJsaXNoZWQoYzogY29ubmVjdGlvbikgewogIGxvY2FsIHAgPSBjJGlkJHJlc3BfcDsKICBsb2NhbCBzcCA9IGMkaWQkb3JpZ19wOwogIGlmICggcCA9PSA2Njk3L3RjcCApCiAgICBOT1RJQ0UoWyRub3RlPUxhYl9CYWNrZG9vcl9Qb3J0LCAkY29ubj1jLCAkbXNnPSJDTkU0MTcgSVJDIHNlcnZpY2UgNjY5NyBjb250YWN0ZWQiXSk7CiAgaWYgKCBwID09IDQ0NDQvdGNwIHx8IHNwID09IDQ0NDQvdGNwICkKICAgIE5PVElDRShbJG5vdGU9TGFiX1JldmVyc2VfU2hlbGxfT3V0LCAkY29ubj1jLCAkbXNnPSJDTkU0MTcgcmV2ZXJzZSBzaGVsbCAvIEMyIGNoYW5uZWwgb24gNDQ0NCJdKTsKICBpZiAoIHAgPT0gNDQ0NS90Y3AgfHwgc3AgPT0gNDQ0NS90Y3AgKQogICAgTk9USUNFKFskbm90ZT1MYWJfUGVyc2lzdGVudF9DaGFubmVsLCAkY29ubj1jLCAkbXNnPSJDTkU0MTcgcGVyc2lzdGVudCBjaGFubmVsIHBvcnQgNDQ0NSBjb250YWN0ZWQiXSk7CiAgaWYgKCBwID09IDkwMDEvdGNwIHx8IHNwID09IDkwMDEvdGNwICkKICAgIE5PVElDRShbJG5vdGU9TGFiX0V4ZmlsX091dCwgJGNvbm49YywgJG1zZz1mbXQoIkNORTQxNyBleGZpbHRyYXRpb24gcG9ydCA5MDAxIGNvbnRhY3RlZCBmcm9tICVzIiwgYyRpZCRvcmlnX2gpXSk7Cn0K' | base64 -d | sudo tee /opt/zeek/share/zeek/site/cne417.zeek > /dev/null
           echo '@load cne417' | sudo tee -a /opt/zeek/share/zeek/site/local.zeek
-          sudo snort -T -c /etc/snort/snort.conf -i lo 2>&1 | tail -6
-          sudo suricata -T -c /etc/suricata/suricata.yaml 2>&1 | tail -6
+          echo "=== snort test"; sudo snort -T -c /etc/snort/snort.conf 2>&1 | tail -5
+          echo "=== suricata test"; sudo suricata -T -c /etc/suricata/suricata.yaml 2>&1 | tail -5
       - name: 03 run the three engines on the new part4 capture
         run: |
           set +e
