@@ -6,7 +6,7 @@ Filesystem      Size  Used Avail Use% Mounted on
 NAME      TYPE SIZE USED PRIO
 /swapfile file   6G   0B   -1
                total        used        free      shared  buff/cache   available
-Mem:           15982         937        7388          47        8047       15044
+Mem:           15983         950        7413          47        8011       15032
 Swap:           6143           0        6143
 ### after
 Filesystem      Size  Used Avail Use% Mounted on
@@ -58,7 +58,7 @@ The following NEW packages will be installed:
   ubuntu-virt x11-utils xbitmaps xdotool xfonts-encodings xfonts-utils xterm
 The following packages will be upgraded:
   libpango-1.0-0 libpangocairo-1.0-0 libpangoft2-1.0-0
-3 upgraded, 65 newly installed, 0 to remove and 207 not upgraded.
+3 upgraded, 65 newly installed, 0 to remove and 217 not upgraded.
 Need to get 40.3 MB of archives.
 After this operation, 148 MB of additional disk space will be used.
 Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
@@ -131,7 +131,7 @@ Get:67 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 cloud-image-
 Get:68 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libxdo3 amd64 1:3.20160805.1-5.1build1 [22.6 kB]
 Get:69 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xdotool amd64 1:3.20160805.1-5.1build1 [43.1 kB]
 Preconfiguring packages ...
-Fetched 40.3 MB in 7s (5404 kB/s)
+Fetched 40.3 MB in 1min 6s (612 kB/s)
 Selecting previously unselected package poppler-data.
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 214387 files and directories currently installed.)
 Preparing to unpack .../00-poppler-data_0.4.12-1build1_all.deb ...
@@ -526,7 +526,7 @@ The following NEW packages will be installed:
 The following packages will be upgraded:
   libdrm-amdgpu1 libdrm-common libdrm-intel1 libdrm2 libgbm1 libgl1-mesa-dri
   libglx-mesa0 mesa-libgallium
-8 upgraded, 129 newly installed, 0 to remove and 199 not upgraded.
+8 upgraded, 129 newly installed, 0 to remove and 209 not upgraded.
 Need to get 114 MB of archives.
 After this operation, 394 MB of additional disk space will be used.
 Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
@@ -668,7 +668,7 @@ Get:136 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 wiresha
 Get:137 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 wireshark amd64 4.6.4-1 [4391 kB]
 Get:138 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libhwloc-plugins amd64 2.13.0-2 [21.8 kB]
 Preconfiguring packages ...
-Fetched 114 MB in 9s (13.0 MB/s)
+Fetched 114 MB in 1min 47s (1067 kB/s)
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 217289 files and directories currently installed.)
 Preparing to unpack .../000-libdrm-common_2.4.134-3~ubuntu0.26.04.1_all.deb ...
 Unpacking libdrm-common (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
@@ -1280,12 +1280,11 @@ The following NEW packages will be installed:
   libv4l-0t64 libv4lconvert0t64 libvisual-0.4-0 libwavpack1
   libwebkit2gtk-4.1-0 user-session-migration virtualbox-7.1 xdg-dbus-proxy
   xdg-desktop-portal xdg-desktop-portal-gtk
-0 upgraded, 77 newly installed, 0 to remove and 199 not upgraded.
+0 upgraded, 77 newly installed, 0 to remove and 209 not upgraded.
 Need to get 167 MB of archives.
 After this operation, 484 MB of additional disk space will be used.
 Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
 Get:2 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libgsoap-2.8.139 amd64 2.8.139-1 [274 kB]
-Get:78 https://download.virtualbox.org/virtualbox/debian resolute/contrib amd64 virtualbox-7.1 amd64 7.1.18-173720~Ubuntu~resolute [110 MB]
 Get:3 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 liblzf1 amd64 3.6-4build1 [7502 B]
 Get:4 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libqt6sql6 amd64 6.10.2+dfsg-7 [149 kB]
 Get:5 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libqt6help6 amd64 6.10.2-1 [199 kB]
@@ -1294,6 +1293,7 @@ Get:7 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libqt6xml
 Get:8 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libtpms0 amd64 0.10.2-2ubuntu1 [414 kB]
 Get:9 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 atril-common all 1.28.2-1 [944 kB]
 Get:10 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 fonts-mathjax all 2.7.9+dfsg-1build1 [2283 kB]
+Get:78 https://download.virtualbox.org/virtualbox/debian resolute/contrib amd64 virtualbox-7.1 amd64 7.1.18-173720~Ubuntu~resolute [110 MB]
 Get:11 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libjs-mathjax all 2.7.9+dfsg-1build1 [6017 kB]
 Get:12 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libgxps2t64 amd64 0.3.2-6 [58.8 kB]
 Get:13 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libkpathsea6 amd64 2025.20250727.75242+ds-5build1 [66.1 kB]
@@ -1362,7 +1362,7 @@ Get:75 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libsdl-t
 Get:76 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 xdg-desktop-portal amd64 1.21.1+ds-1ubuntu3.2 [368 kB]
 Get:77 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 xdg-desktop-portal-gtk amd64 1.15.3-2ubuntu1 [81.8 kB]
 Preconfiguring packages ...
-Fetched 167 MB in 5min 11s (538 kB/s)
+Fetched 167 MB in 4s (46.9 MB/s)
 Selecting previously unselected package libgsoap-2.8.139:amd64.
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 220439 files and directories currently installed.)
 Preparing to unpack .../00-libgsoap-2.8.139_2.8.139-1_amd64v3.deb ...

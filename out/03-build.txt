@@ -2,6 +2,8 @@
 Successfully imported the appliance.
 kaliname=kali-linux-2026.3-virtualbox-amd64
 convert=0
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+resize=0
 ### host-only network for the lab segment
 0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
 Interface 'vboxnet0' was successfully created
@@ -25,11 +27,11 @@ Status:          Up
 VBoxNetworkName: HostInterfaceNetworking-vboxnet0
 
 Virtual machine 'Ubuntu-Sensor' is created and registered.
-UUID: da2029fb-50e5-4966-9135-e32ef8e3a016
+UUID: 262d2c10-6ea1-4254-8290-063f6ad92c1f
 Settings file: '/home/runner/VirtualBox VMs/Ubuntu-Sensor/Ubuntu-Sensor.vbox'
-"Metasploitable3" {fb500f97-98d0-40e7-b00b-c20cff5ee9f8}
+"Metasploitable3" {3f265205-9abb-4c72-b6ae-fdf251635dac}
 "kali-linux-2026.3-virtualbox-amd64" {2d792251-94c7-41f0-95e5-5ebf008983b2}
-"Ubuntu-Sensor" {da2029fb-50e5-4966-9135-e32ef8e3a016}
+"Ubuntu-Sensor" {262d2c10-6ea1-4254-8290-063f6ad92c1f}
 ### nic2 settings of the three machines
 --- Metasploitable3
 hostonlyadapter2="vboxnet0"

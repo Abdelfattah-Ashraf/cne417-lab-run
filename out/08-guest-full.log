@@ -1,0 +1,55 @@
+[rsh sens try 1 rc=124: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
+[rsh sens try 2 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
+[rsh sens try 3 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
+[rsh sens try 4 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
+[rsh sens try 5 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
+[rsh sens try 6 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+=== install
+install_rc=100
+install2_rc=0
+/usr/bin/wireshark
+NO_IMPORT
+wireshark:
+  Installed: 4.2.2-1.1build3
+  Candidate: 4.2.2-1.1build3
+  Version table:
+ *** 4.2.2-1.1build3 500
+        500 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages
+        100 /var/lib/dpkg/status
+wireshark-qt:
+  Installed: (none)
+  Candidate: (none)
+  Version table:
+--- install log tail
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Package wireshark-qt is not available, but is referred to by another package.
+This may mean that the package is missing, has been obsoleted, or
+is only available from another source
+However the following packages replace it:
+  wireshark-common wireshark
+
+E: Package 'wireshark-qt' has no installation candidate
+0 upgraded, 0 newly installed, 0 to remove and 1 not upgraded.
+Reading package lists...
+Building dependency tree...
+Reading state information...
+wireshark is already the newest version (4.2.2-1.1build3).
+0 upgraded, 0 newly installed, 0 to remove and 1 not upgraded.
+=== capture file
+-rw-r--r-- 1 root root 23771568 Dec 14 18:43 /tmp/part4-sensor.pcap
+=== start the virtual display
+=== open the capture
+/tmp/sens-wireshark.sh: line 24:  7212 Aborted                 (core dumped) wireshark -o "gui.window_title:part4-sensor.pcap on Ubuntu-Sensor" /tmp/part4-sensor.pcap > /tmp/wireshark.log 2>&1
+window=
+/tmp/sens-wireshark.sh: line 35: import: command not found
+shot_rc=127
+ls: cannot access '/tmp/shot-wireshark-sensor.png': No such file or directory
+=== tail of the wireshark log
+ ** (wireshark:7212) 18:53:01.219213 [GUI ERROR] -- This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+
+Available platform plugins are: minimal, vkkhrdisplay, offscreen, linuxfb, xcb.
+
+ ** (wireshark:7212) Aborting on fatal log level exception

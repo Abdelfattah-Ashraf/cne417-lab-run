@@ -6,66 +6,11 @@ VM "kali-linux-2026.3-virtualbox-amd64" has been successfully started.
 Waiting for VM "Ubuntu-Sensor" to power on...
 VM "Ubuntu-Sensor" has been successfully started.
 ### enable ssh inside kali (guest additions)
-VBoxManage: error: Guest Additions are not installed or not ready (yet)
-VBoxManage: error: Details: code VBOX_E_GSTCTL_GUEST_ERROR (0x80bb000f), component GuestWrap, interface IGuest, callee nsISupports
-VBoxManage: error: Context: "CreateSession(Bstr(pCtx->strUsername).raw(), Bstr(pCtx->strPassword).raw(), Bstr(pCtx->strDomain).raw(), Bstr(pszSessionName).raw(), pCtx->pGuestSession.asOutParam())" at line 747 of file VBoxManageGuestCtrl.cpp
-Connection to 127.0.0.1 port 2222 timed out
-VBoxManage: error: Guest Additions are not installed or not ready (yet)
-VBoxManage: error: Details: code VBOX_E_GSTCTL_GUEST_ERROR (0x80bb000f), component GuestWrap, interface IGuest, callee nsISupports
-VBoxManage: error: Context: "CreateSession(Bstr(pCtx->strUsername).raw(), Bstr(pCtx->strPassword).raw(), Bstr(pCtx->strDomain).raw(), Bstr(pszSessionName).raw(), pCtx->pGuestSession.asOutParam())" at line 747 of file VBoxManageGuestCtrl.cpp
-Connection to 127.0.0.1 port 2222 timed out
-VBoxManage: error: Guest Additions are not installed or not ready (yet)
-VBoxManage: error: Details: code VBOX_E_GSTCTL_GUEST_ERROR (0x80bb000f), component GuestWrap, interface IGuest, callee nsISupports
-VBoxManage: error: Context: "CreateSession(Bstr(pCtx->strUsername).raw(), Bstr(pCtx->strPassword).raw(), Bstr(pCtx->strDomain).raw(), Bstr(pszSessionName).raw(), pCtx->pGuestSession.asOutParam())" at line 747 of file VBoxManageGuestCtrl.cpp
-Connection to 127.0.0.1 port 2222 timed out
-VBoxManage: error: Guest Additions are not installed or not ready (yet)
-VBoxManage: error: Details: code VBOX_E_GSTCTL_GUEST_ERROR (0x80bb000f), component GuestWrap, interface IGuest, callee nsISupports
-VBoxManage: error: Context: "CreateSession(Bstr(pCtx->strUsername).raw(), Bstr(pCtx->strPassword).raw(), Bstr(pCtx->strDomain).raw(), Bstr(pszSessionName).raw(), pCtx->pGuestSession.asOutParam())" at line 747 of file VBoxManageGuestCtrl.cpp
-Connection to 127.0.0.1 port 2222 timed out
-VBoxManage: error: Guest Additions are not installed or not ready (yet)
-VBoxManage: error: Details: code VBOX_E_GSTCTL_GUEST_ERROR (0x80bb000f), component GuestWrap, interface IGuest, callee nsISupports
-VBoxManage: error: Context: "CreateSession(Bstr(pCtx->strUsername).raw(), Bstr(pCtx->strPassword).raw(), Bstr(pCtx->strDomain).raw(), Bstr(pszSessionName).raw(), pCtx->pGuestSession.asOutParam())" at line 747 of file VBoxManageGuestCtrl.cpp
-Connection to 127.0.0.1 port 2222 timed out
-"Metasploitable3" {fb500f97-98d0-40e7-b00b-c20cff5ee9f8}
+[sudo] password for kali: Created symlink '/etc/systemd/system/sshd.service' → '/usr/lib/systemd/system/ssh.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/ssh.service' → '/usr/lib/systemd/system/ssh.service'.
+SSH_OK
+kali ssh up
+"Metasploitable3" {3f265205-9abb-4c72-b6ae-fdf251635dac}
 "kali-linux-2026.3-virtualbox-amd64" {2d792251-94c7-41f0-95e5-5ebf008983b2}
-"Ubuntu-Sensor" {da2029fb-50e5-4966-9135-e32ef8e3a016}
-try 1 ms3= kali= ubuntu=
-try 2 ms3= kali= ubuntu=
-try 3 ms3= kali= ubuntu=
-try 4 ms3= kali= ubuntu=
-try 5 ms3= kali= ubuntu=
-try 6 ms3= kali= ubuntu=
-try 7 ms3= kali= ubuntu=
-try 8 ms3= kali= ubuntu=
-try 9 ms3= kali= ubuntu=
-try 10 ms3= kali= ubuntu=
-try 11 ms3= kali= ubuntu=
-try 12 ms3= kali= ubuntu=
-try 13 ms3= kali= ubuntu=
-try 14 ms3= kali= ubuntu=
-try 15 ms3= kali= ubuntu=
-try 16 ms3= kali= ubuntu=
-try 17 ms3= kali= ubuntu=
-try 18 ms3= kali= ubuntu=
-try 19 ms3= kali= ubuntu=
-try 20 ms3= kali= ubuntu=
-try 21 ms3= kali= ubuntu=
-try 22 ms3= kali= ubuntu=
-try 23 ms3= kali= ubuntu=
-try 24 ms3= kali= ubuntu=
-try 25 ms3= kali= ubuntu=
-try 26 ms3= kali= ubuntu=
-try 27 ms3= kali= ubuntu=
-try 28 ms3= kali= ubuntu=
-try 29 ms3= kali= ubuntu=
-try 30 ms3= kali= ubuntu=
-try 31 ms3= kali= ubuntu=
-try 32 ms3= kali= ubuntu=
-try 33 ms3= kali= ubuntu=
-try 34 ms3= kali= ubuntu=
-try 35 ms3= kali= ubuntu=
-try 36 ms3= kali= ubuntu=
-try 37 ms3= kali= ubuntu=
-try 38 ms3= kali= ubuntu=
-try 39 ms3= kali= ubuntu=
-try 40 ms3= kali= ubuntu=
+"Ubuntu-Sensor" {262d2c10-6ea1-4254-8290-063f6ad92c1f}
+try 1 ms3=ok kali=ok ubuntu=ok

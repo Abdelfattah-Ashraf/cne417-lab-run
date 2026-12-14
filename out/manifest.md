@@ -2,18 +2,20 @@
 
 | file | bytes | sha256 |
 |---|---|---|
-| artifacts/pcaps/part4-kali.pcap | 21075645 | 1ca9a9db07ab3bd1150f233cbfbfdd57c516fc8e27c65c82e521c65f84a20b46 |
-| artifacts/pcaps/part4-sensor.pcap | 23784136 | 0854f6e5f79dee51551e99bc1816c09978f7bbe8bc38d40491d123f3a4b09ef4 |
-| out/01-host.txt | 120318 | a98c2a843a1630d0409746fac1d42d99ae0e4206a1e23a3ad56c381f8c1e582b |
-| out/02-download.txt | 7917 | 80dd802e9be7604b0e13b0d0cbdfe355ad7a00c21e73ba20a5669ed42fa642ac |
-| out/03-build.txt | 2108 | 78aa9fd01d11917b778ea23d8ec325f72bf868b996279fd02ac7c11e3aaaa236 |
+| artifacts/pcaps/part4-kali.pcap | 21195095 | c2cdb45cdef6792b5818e2b1814d4b008c4a1e790c2ae7be1998d54034d89aca |
+| artifacts/pcaps/part4-sensor.pcap | 23771568 | 78309b6685c85e0f3d0d7929b1f39ac2d38b230714b27e64d6308851e116ab90 |
+| out/01-host.txt | 120323 | 5aca2d6a00c9af4a1552435d43753e25e7199c25dc42e22552f18102889d4a44 |
+| out/02-download.txt | 7761 | 4875c49d3233e2b9d58a52841c60493583ace01a1c87925906649e01b4c71f87 |
+| out/03-build.txt | 2181 | bb01cc75494b80e8536690edd060ff921d7b23e087309af42ad12fd9fc2af268 |
 | out/04-seed.txt | 7 | 3a84aabdfde499632f2b7b3f8b0f5999e84869b0d7b63da3e15283d374d240b8 |
-| out/05-boot.txt | 4087 | 77a6c8a80a6c086150fe55089261ca2fa0ae63a0f89e23f3f568abbb8090b3a5 |
-| out/06-network.txt | 1237 | a1952b741de7a14fbc515c5c244cc702c914ccd7e2e2dfa1bf5a7f52820cb327 |
-| out/07-part4-run.txt | 710 | edfcb3c0f89df8d51fb7923ae6f3f760636e4f6c904b988db6624f4f6df1bab3 |
-| out/07-part4.txt | 22553 | c7e8f8c97aa62d0de387053f74e016454323d3b7629c2bdd289e83bd680810ba |
-| out/08-wireshark-sensor.txt | 3909 | 5098cb920a4c76a4dabc905183833ea6ff2860b102f478fa426d89196cf56ae0 |
-| out/manifest.md | 1161 | da0069d5237ed3f70bb45ab9f80d3b2822c53934bbaef8e5772ae58162e30c4f |
+| out/05-boot.txt | 898 | 01791d1a939b53f130858ec7e3b30eaa74cbd9a10eb47b3f47bcb51d1a63ab68 |
+| out/06-network.txt | 7267 | 76433e4711ed7fe05a08f3be8ef40e193e3ce2960ffef6c7094667381c014671 |
+| out/07-part4-run.txt | 3717 | 6f52ee17b1ec1988f2a246e3fc7cf2667aa7643687c3afb020975c9803da03f3 |
+| out/07-part4.txt | 23942 | 3f017b0cc7ebb98b562c7f19dd25bf72c71ac823fa86f7c16b61b5e0413201ea |
+| out/08-guest-full.log | 2621 | d0dbd5506a177ddaaab839d52c492d7812b858da165722e7486e87171e7dad1b |
+| out/08-wireshark-sensor.txt | 4200 | e362d333073ebf607593e0e06daa99866c46ba73edcf9a0dbe2db6966034ac11 |
+| out/manifest.md | 1261 | 69c7d8d64fada63c3bbc0030603bac9e9efba36e161deaa5569d19a4e692b110 |
+| screenshots/shot-wireshark-host.png | 128943 | 64d85ae4b998d0e9f9ac4464ac13573bdc74ad6d73b6d1107ade0652083b04ab |
 
 ## nic2 evidence
 --- Metasploitable3
