@@ -191,7 +191,7 @@ jobs:
             echo "### sshpass on kali (the exfiltration stage needs it)"
             rput kali /usr/bin/sshpass /tmp/sshpass && rsh kali "echo kali | sudo -S install -m 755 /tmp/sshpass /usr/bin/sshpass; command -v sshpass" 2>&1 | tail -2
             echo "### the attack, run from kali"
-            RSH_TIMEOUT=2700 RSH_RETRIES=1 rsh kali 'echo kali | sudo -S bash /tmp/part4.sh' > out/07-part4.txt 2>&1
+            RSH_TIMEOUT=1500 RSH_RETRIES=1 rsh kali 'echo kali | sudo -S bash /tmp/part4.sh' > out/07-part4.txt 2>&1
             echo "attack_rc=$?"
             echo "### stop the sensor capture"
             rsh sens "echo cne417 | sudo -S kill -INT \$(echo cne417 | sudo -S cat /tmp/ts.pid); sleep 8; echo cne417 | sudo -S pgrep -a tshark | head -2; echo cne417 | sudo -S ls -l /tmp/part4-sensor.pcap; echo cne417 | sudo -S chmod a+r /tmp/part4-sensor.pcap; echo cne417 | sudo -S tail -3 /tmp/part4-sensor-tshark.log" 2>&1 | tail -8
