@@ -1,128 +1,22 @@
 ### before
-Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
-lo               UNKNOWN        127.0.0.1/8 ::1/128 
-eth0             UP             10.0.2.15/24 fd17:625c:f037:2:8d95:3a97:3432:50d3/64 fe80::a415:68d8:9410:aab1/64 
-eth1             UP             192.168.56.101/24 fe80::8b55:160:125b:e038/64 
-Warning: Permanently added '[127.0.0.1]:2220' (ED25519) to the list of known hosts.
-** WARNING: connection is not using a post-quantum key exchange algorithm.
-** This session may be vulnerable to "store now, decrypt later" attacks.
-** The server may need to be upgraded. See https://openssh.com/pq.html
-1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default 
-    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
-    inet 127.0.0.1/8 scope host lo
-       valid_lft forever preferred_lft forever
-    inet6 ::1/128 scope host 
-       valid_lft forever preferred_lft forever
-2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
-    link/ether 08:00:27:ca:ea:b2 brd ff:ff:ff:ff:ff:ff
-    inet 10.0.2.15/24 brd 10.0.2.255 scope global eth0
-       valid_lft forever preferred_lft forever
-    inet6 fd17:625c:f037:2:94b3:44b1:1950:a2a2/64 scope global temporary dynamic 
-       valid_lft 86297sec preferred_lft 14297sec
-    inet6 fd17:625c:f037:2:a00:27ff:feca:eab2/64 scope global dynamic 
-       valid_lft 86297sec preferred_lft 14297sec
-    inet6 fe80::a00:27ff:feca:eab2/64 scope link 
-       valid_lft forever preferred_lft forever
-3: eth1: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default qlen 1000
-    link/ether 08:00:27:11:b1:07 brd ff:ff:ff:ff:ff:ff
-4: docker0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default 
-    link/ether 02:42:cc:77:fe:fc brd ff:ff:ff:ff:ff:ff
-    inet 172.17.0.1/16 brd 172.17.255.255 scope global docker0
-       valid_lft forever preferred_lft forever
-    inet6 fe80::42:ccff:fe77:fefc/64 scope link 
-       valid_lft forever preferred_lft forever
-6: veth8d317e5: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master docker0 state UP group default 
-    link/ether aa:6e:86:21:22:84 brd ff:ff:ff:ff:ff:ff
-    inet6 fe80::a86e:86ff:fe21:2284/64 scope link 
-       valid_lft forever preferred_lft forever
-Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
-lo               UNKNOWN        127.0.0.1/8 ::1/128 
-enp0s3           UP             10.0.2.15/24 metric 100 fd17:625c:f037:2:a00:27ff:fe22:e5be/64 fe80::a00:27ff:fe22:e5be/64 
-enp0s8           UP             10.10.10.30/24 fe80::a00:27ff:fe2a:78bb/64 
+ssh: connect to host 127.0.0.1 port 2222: Connection refused
+ssh: connect to host 127.0.0.1 port 2220: Connection refused
+ssh: connect to host 127.0.0.1 port 2230: Connection refused
 ### copy helper scripts
-Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
-kali-scp=ok
-Warning: Permanently added '[127.0.0.1]:2220' (ED25519) to the list of known hosts.
-** WARNING: connection is not using a post-quantum key exchange algorithm.
-** This session may be vulnerable to "store now, decrypt later" attacks.
-** The server may need to be upgraded. See https://openssh.com/pq.html
-ms3-scp=ok
+ssh: connect to host 127.0.0.1 port 2222: Connection refused
+lost connection
+ssh: connect to host 127.0.0.1 port 2220: Connection refused
+lost connection
 ### kali static
-Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
-[sudo] password for kali: iface=eth1
-Connection 'labnet' (89bfc220-0e86-4302-8e0e-c353eb669714) successfully added.
-Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/4)
-lo               UNKNOWN        127.0.0.1/8 ::1/128 
-eth0             UP             10.0.2.15/24 fd17:625c:f037:2:8d95:3a97:3432:50d3/64 fe80::a415:68d8:9410:aab1/64 
-eth1             UP             10.10.10.10/24 fe80::64e9:ebbc:ee99:606d/64 
+ssh: connect to host 127.0.0.1 port 2222: Connection refused
 ### ms3 static
-Warning: Permanently added '[127.0.0.1]:2220' (ED25519) to the list of known hosts.
-** WARNING: connection is not using a post-quantum key exchange algorithm.
-** This session may be vulnerable to "store now, decrypt later" attacks.
-** The server may need to be upgraded. See https://openssh.com/pq.html
-/etc/network/if-pre-up.d/ip6tables_load: 2: /etc/network/if-pre-up.d/ip6tables_load: cannot open /etc/ip6tables/general: No such file
-/etc/network/if-pre-up.d/iptables_load: 2: /etc/network/if-pre-up.d/iptables_load: cannot open /etc/iptables/general: No such file
-Option "-brief" is unknown, try "ip -help".
+ssh: connect to host 127.0.0.1 port 2220: Connection refused
 ### sensor addressing (cloud-init netplan)
-Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
-lo               UNKNOWN        127.0.0.1/8 ::1/128 
-enp0s3           UP             10.0.2.15/24 metric 100 fd17:625c:f037:2:a00:27ff:fe22:e5be/64 fe80::a00:27ff:fe22:e5be/64 
-enp0s8           UP             10.10.10.30/24 fe80::a00:27ff:fe2a:78bb/64 
-network:
-  version: 2
-  ethernets:
-    enp0s8:
-      addresses: [10.10.10.30/24]
-      dhcp4: no
+ssh: connect to host 127.0.0.1 port 2230: Connection refused
 ### ping matrix
 --- sensor to kali and target
-Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
-PING 10.10.10.10 (10.10.10.10) 56(84) bytes of data.
-64 bytes from 10.10.10.10: icmp_seq=1 ttl=64 time=5.86 ms
-64 bytes from 10.10.10.10: icmp_seq=2 ttl=64 time=2.63 ms
-
---- 10.10.10.10 ping statistics ---
-2 packets transmitted, 2 received, 0% packet loss, time 1001ms
-rtt min/avg/max/mdev = 2.633/4.246/5.859/1.613 ms
-PING 10.10.10.20 (10.10.10.20) 56(84) bytes of data.
-64 bytes from 10.10.10.20: icmp_seq=1 ttl=64 time=1.37 ms
-64 bytes from 10.10.10.20: icmp_seq=2 ttl=64 time=1.74 ms
-
---- 10.10.10.20 ping statistics ---
-2 packets transmitted, 2 received, 0% packet loss, time 1003ms
-rtt min/avg/max/mdev = 1.365/1.552/1.739/0.187 ms
+ssh: connect to host 127.0.0.1 port 2230: Connection refused
 --- kali to target and sensor
-Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
-PING 10.10.10.20 (10.10.10.20) 56(84) bytes of data.
-64 bytes from 10.10.10.20: icmp_seq=1 ttl=64 time=2.88 ms
-64 bytes from 10.10.10.20: icmp_seq=2 ttl=64 time=0.619 ms
-
---- 10.10.10.20 ping statistics ---
-2 packets transmitted, 2 received, 0% packet loss, time 1011ms
-rtt min/avg/max/mdev = 0.619/1.749/2.879/1.130 ms
-PING 10.10.10.30 (10.10.10.30) 56(84) bytes of data.
-64 bytes from 10.10.10.30: icmp_seq=1 ttl=64 time=1.85 ms
-64 bytes from 10.10.10.30: icmp_seq=2 ttl=64 time=2.29 ms
-
---- 10.10.10.30 ping statistics ---
-2 packets transmitted, 2 received, 0% packet loss, time 1322ms
-rtt min/avg/max/mdev = 1.854/2.071/2.288/0.217 ms
+ssh: connect to host 127.0.0.1 port 2222: Connection refused
 --- target to kali and sensor
-Warning: Permanently added '[127.0.0.1]:2220' (ED25519) to the list of known hosts.
-** WARNING: connection is not using a post-quantum key exchange algorithm.
-** This session may be vulnerable to "store now, decrypt later" attacks.
-** The server may need to be upgraded. See https://openssh.com/pq.html
-PING 10.10.10.10 (10.10.10.10) 56(84) bytes of data.
-64 bytes from 10.10.10.10: icmp_seq=1 ttl=64 time=0.747 ms
-64 bytes from 10.10.10.10: icmp_seq=2 ttl=64 time=0.671 ms
-
---- 10.10.10.10 ping statistics ---
-2 packets transmitted, 2 received, 0% packet loss, time 999ms
-rtt min/avg/max/mdev = 0.671/0.709/0.747/0.038 ms
-PING 10.10.10.30 (10.10.10.30) 56(84) bytes of data.
-64 bytes from 10.10.10.30: icmp_seq=1 ttl=64 time=1.54 ms
-64 bytes from 10.10.10.30: icmp_seq=2 ttl=64 time=0.988 ms
-
---- 10.10.10.30 ping statistics ---
-2 packets transmitted, 2 received, 0% packet loss, time 1001ms
-rtt min/avg/max/mdev = 0.988/1.267/1.547/0.281 ms
+ssh: connect to host 127.0.0.1 port 2220: Connection refused

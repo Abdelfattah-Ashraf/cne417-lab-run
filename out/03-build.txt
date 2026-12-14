@@ -1,56 +1,34 @@
-    disable with "--vsys 0 --unit 10 --ignore")
-Successfully imported the appliance.
+/home/runner/work/_temp/1a608644-de3d-4e2e-97ae-45c62d6b3041.sh: line 3: VBoxManage: command not found
+/home/runner/work/_temp/1a608644-de3d-4e2e-97ae-45c62d6b3041.sh: line 5: VBoxManage: command not found
 kaliname=kali-linux-2026.3-virtualbox-amd64
 convert=0
 ### host-only network for the lab segment
-0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
-Interface 'vboxnet0' was successfully created
-hostonly_if=vboxnet0
-VBoxManage: error: Code E_ACCESSDENIED (0x80070005) - Access denied (extended info not available)
-VBoxManage: error: Context: "EnableStaticIPConfig(Bstr(pszIp).raw(), Bstr(pszNetmask).raw())" at line 252 of file VBoxManageHostonly.cpp
+/home/runner/work/_temp/1a608644-de3d-4e2e-97ae-45c62d6b3041.sh: line 9: VBoxManage: command not found
+/home/runner/work/_temp/1a608644-de3d-4e2e-97ae-45c62d6b3041.sh: line 10: VBoxManage: command not found
+hostonly_if=
+sudo: 'VBoxManage': command not found
 ### if VBoxManage refuses (it does when VBoxSVC runs as the runner user), set the host address with iproute
-vboxnet0         DOWN           10.10.10.1/24 
+Error: argument "" is wrong: "dev" not a valid ifname
+Cannot find device ""
+Device "" does not exist.
 ### list hostonlyifs
-Name:            vboxnet0
-GUID:            effffff9-dae8-4abf-8000-0a0027000000
-DHCP:            Disabled
-IPAddress:       10.10.10.1
-NetworkMask:     255.255.255.0
-IPV6Address:     
-IPV6NetworkMaskPrefixLength: 0
-HardwareAddress: 0a:00:27:00:00:00
-MediumType:      Ethernet
-Wireless:        No
-Status:          Up
-VBoxNetworkName: HostInterfaceNetworking-vboxnet0
-
-Virtual machine 'Ubuntu-Sensor' is created and registered.
-UUID: 028d46ef-8b3e-4e91-ae15-847c261454f0
-Settings file: '/home/runner/VirtualBox VMs/Ubuntu-Sensor/Ubuntu-Sensor.vbox'
-"Metasploitable3" {5b0b8df6-f9e4-49bd-842c-0ae993820982}
-"kali-linux-2026.3-virtualbox-amd64" {2d792251-94c7-41f0-95e5-5ebf008983b2}
-"Ubuntu-Sensor" {028d46ef-8b3e-4e91-ae15-847c261454f0}
+/home/runner/work/_temp/1a608644-de3d-4e2e-97ae-45c62d6b3041.sh: line 16: VBoxManage: command not found
+/home/runner/work/_temp/1a608644-de3d-4e2e-97ae-45c62d6b3041.sh: line 17: VBoxManage: command not found
+/home/runner/work/_temp/1a608644-de3d-4e2e-97ae-45c62d6b3041.sh: line 18: VBoxManage: command not found
+/home/runner/work/_temp/1a608644-de3d-4e2e-97ae-45c62d6b3041.sh: line 19: VBoxManage: command not found
+/home/runner/work/_temp/1a608644-de3d-4e2e-97ae-45c62d6b3041.sh: line 20: VBoxManage: command not found
+/home/runner/work/_temp/1a608644-de3d-4e2e-97ae-45c62d6b3041.sh: line 21: VBoxManage: command not found
+/home/runner/work/_temp/1a608644-de3d-4e2e-97ae-45c62d6b3041.sh: line 22: VBoxManage: command not found
+/home/runner/work/_temp/1a608644-de3d-4e2e-97ae-45c62d6b3041.sh: line 23: VBoxManage: command not found
+/home/runner/work/_temp/1a608644-de3d-4e2e-97ae-45c62d6b3041.sh: line 24: VBoxManage: command not found
+/home/runner/work/_temp/1a608644-de3d-4e2e-97ae-45c62d6b3041.sh: line 25: VBoxManage: command not found
+/home/runner/work/_temp/1a608644-de3d-4e2e-97ae-45c62d6b3041.sh: line 26: VBoxManage: command not found
 ### nic2 settings of the three machines
 --- Metasploitable3
-hostonlyadapter2="vboxnet0"
-nic2="hostonly"
+/home/runner/work/_temp/1a608644-de3d-4e2e-97ae-45c62d6b3041.sh: line 30: VBoxManage: command not found
 --- kali-linux-2026.3-virtualbox-amd64
-hostonlyadapter2="vboxnet0"
-nic2="hostonly"
+/home/runner/work/_temp/1a608644-de3d-4e2e-97ae-45c62d6b3041.sh: line 30: VBoxManage: command not found
 --- Ubuntu-Sensor
-hostonlyadapter2="vboxnet0"
-nic2="hostonly"
+/home/runner/work/_temp/1a608644-de3d-4e2e-97ae-45c62d6b3041.sh: line 30: VBoxManage: command not found
 ### hostonlyifs after configuration
-Name:            vboxnet0
-GUID:            effffff9-dae8-4abf-8000-0a0027000000
-DHCP:            Disabled
-IPAddress:       10.10.10.1
-NetworkMask:     255.255.255.0
-IPV6Address:     
-IPV6NetworkMaskPrefixLength: 0
-HardwareAddress: 0a:00:27:00:00:00
-MediumType:      Ethernet
-Wireless:        No
-Status:          Up
-VBoxNetworkName: HostInterfaceNetworking-vboxnet0
-
+/home/runner/work/_temp/1a608644-de3d-4e2e-97ae-45c62d6b3041.sh: line 33: VBoxManage: command not found

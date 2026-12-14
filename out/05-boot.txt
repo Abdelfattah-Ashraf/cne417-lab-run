@@ -1,16 +1,57 @@
-kaliname=kali-linux-2026.3-virtualbox-amd64
-Waiting for VM "Metasploitable3" to power on...
-VM "Metasploitable3" has been successfully started.
-Waiting for VM "kali-linux-2026.3-virtualbox-amd64" to power on...
-VM "kali-linux-2026.3-virtualbox-amd64" has been successfully started.
-Waiting for VM "Ubuntu-Sensor" to power on...
-VM "Ubuntu-Sensor" has been successfully started.
+/home/runner/work/_temp/549300f8-6a4f-4f31-a97e-8ded81132d33.sh: line 3: VBoxManage: command not found
+kaliname=
+/home/runner/work/_temp/549300f8-6a4f-4f31-a97e-8ded81132d33.sh: line 5: VBoxManage: command not found
+/home/runner/work/_temp/549300f8-6a4f-4f31-a97e-8ded81132d33.sh: line 6: VBoxManage: command not found
+/home/runner/work/_temp/549300f8-6a4f-4f31-a97e-8ded81132d33.sh: line 7: VBoxManage: command not found
 ### enable ssh inside kali (guest additions)
-[sudo] password for kali: Created symlink '/etc/systemd/system/sshd.service' → '/usr/lib/systemd/system/ssh.service'.
-Created symlink '/etc/systemd/system/multi-user.target.wants/ssh.service' → '/usr/lib/systemd/system/ssh.service'.
-SSH_OK
-kali ssh up
-"Metasploitable3" {5b0b8df6-f9e4-49bd-842c-0ae993820982}
-"kali-linux-2026.3-virtualbox-amd64" {2d792251-94c7-41f0-95e5-5ebf008983b2}
-"Ubuntu-Sensor" {028d46ef-8b3e-4e91-ae15-847c261454f0}
-try 1 ms3=ok kali=ok ubuntu=ok
+/home/runner/work/_temp/549300f8-6a4f-4f31-a97e-8ded81132d33.sh: line 11: VBoxManage: command not found
+ssh: connect to host 127.0.0.1 port 2222: Connection refused
+/home/runner/work/_temp/549300f8-6a4f-4f31-a97e-8ded81132d33.sh: line 11: VBoxManage: command not found
+ssh: connect to host 127.0.0.1 port 2222: Connection refused
+/home/runner/work/_temp/549300f8-6a4f-4f31-a97e-8ded81132d33.sh: line 11: VBoxManage: command not found
+ssh: connect to host 127.0.0.1 port 2222: Connection refused
+/home/runner/work/_temp/549300f8-6a4f-4f31-a97e-8ded81132d33.sh: line 11: VBoxManage: command not found
+ssh: connect to host 127.0.0.1 port 2222: Connection refused
+/home/runner/work/_temp/549300f8-6a4f-4f31-a97e-8ded81132d33.sh: line 11: VBoxManage: command not found
+ssh: connect to host 127.0.0.1 port 2222: Connection refused
+/home/runner/work/_temp/549300f8-6a4f-4f31-a97e-8ded81132d33.sh: line 17: VBoxManage: command not found
+try 1 ms3= kali= ubuntu=
+try 2 ms3= kali= ubuntu=
+try 3 ms3= kali= ubuntu=
+try 4 ms3= kali= ubuntu=
+try 5 ms3= kali= ubuntu=
+try 6 ms3= kali= ubuntu=
+try 7 ms3= kali= ubuntu=
+try 8 ms3= kali= ubuntu=
+try 9 ms3= kali= ubuntu=
+try 10 ms3= kali= ubuntu=
+try 11 ms3= kali= ubuntu=
+try 12 ms3= kali= ubuntu=
+try 13 ms3= kali= ubuntu=
+try 14 ms3= kali= ubuntu=
+try 15 ms3= kali= ubuntu=
+try 16 ms3= kali= ubuntu=
+try 17 ms3= kali= ubuntu=
+try 18 ms3= kali= ubuntu=
+try 19 ms3= kali= ubuntu=
+try 20 ms3= kali= ubuntu=
+try 21 ms3= kali= ubuntu=
+try 22 ms3= kali= ubuntu=
+try 23 ms3= kali= ubuntu=
+try 24 ms3= kali= ubuntu=
+try 25 ms3= kali= ubuntu=
+try 26 ms3= kali= ubuntu=
+try 27 ms3= kali= ubuntu=
+try 28 ms3= kali= ubuntu=
+try 29 ms3= kali= ubuntu=
+try 30 ms3= kali= ubuntu=
+try 31 ms3= kali= ubuntu=
+try 32 ms3= kali= ubuntu=
+try 33 ms3= kali= ubuntu=
+try 34 ms3= kali= ubuntu=
+try 35 ms3= kali= ubuntu=
+try 36 ms3= kali= ubuntu=
+try 37 ms3= kali= ubuntu=
+try 38 ms3= kali= ubuntu=
+try 39 ms3= kali= ubuntu=
+try 40 ms3= kali= ubuntu=
