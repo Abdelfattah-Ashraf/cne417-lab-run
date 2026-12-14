@@ -1,6 +1,6 @@
 ### the capture on the sensor
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
--rw-r--r-- 1 root root 23726344 Dec 14 13:33 /tmp/part4-sensor.pcap
+-rw-r--r-- 1 root root 23784136 Dec 14 14:18 /tmp/part4-sensor.pcap
 File name:           /tmp/part4-sensor.pcap
 File type:           Wireshark/... - pcapng
 File encapsulation:  Ethernet
@@ -9,40 +9,59 @@ Packet size limit:   file hdr: (not set)
 Number of packets:   150 k
 File size:           23 MB
 Data size:           18 MB
-Capture duration:    812.312773646 seconds
-First packet time:   2026-12-14 13:19:53.958824912
-Last packet time:    2026-12-14 13:33:26.271598558
-Data byte rate:      23 kBps
-Data bit rate:       186 kbps
-Average packet size: 125.86 bytes
-Average packet rate: 184 packets/s
-SHA256:              399b535f4a78478a3e18dff4663c7cbc2cfca0204f070ec6e10fd8f9fd796af2
-SHA1:                c9be88e2557d14ddbb872439d83fe9e08b77b86c
+Capture duration:    569.293421494 seconds
+First packet time:   2026-12-14 14:09:06.219835850
+Last packet time:    2026-12-14 14:18:35.513257344
+Data byte rate:      33 kBps
+Data bit rate:       266 kbps
+Average packet size: 125.90 bytes
+Average packet rate: 264 packets/s
+SHA256:              0854f6e5f79dee51551e99bc1816c09978f7bbe8bc38d40491d123f3a4b09ef4
+SHA1:                f615eb0d512b20e873e5b1115d2ff3d2c261af6e
 Strict time order:   True
 Capture hardware:    AMD EPYC 9V74 80-Core Processor (with SSE4.2)
 Capture oper-sys:    Linux 6.8.0-147-generic
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
-[rsh sens try 1 rc=124: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
-[rsh sens try 2 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
-[rsh sens try 3 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
-[rsh sens try 4 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
-[rsh sens try 5 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
-[rsh sens try 6 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
-Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
-=== install
-install_rc=100
-NO_WIRESHARK
-NO_IMPORT
+  Version table:
+ *** 4.2.2-1.1build3 500
+        500 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages
+        100 /var/lib/dpkg/status
+wireshark-qt:
+  Installed: (none)
+  Candidate: (none)
+  Version table:
+--- install log tail
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Package wireshark-qt is not available, but is referred to by another package.
+This may mean that the package is missing, has been obsoleted, or
+is only available from another source
+However the following packages replace it:
+  wireshark-common wireshark
+
+E: Package 'wireshark-qt' has no installation candidate
+Reading state information...
+wireshark is already the newest version (4.2.2-1.1build3).
+You might want to run 'apt --fix-broken install' to correct these.
+The following packages have unmet dependencies:
+ mesa-libgallium : Depends: libllvm20 but it is not going to be installed
+E: Unmet dependencies. Try 'apt --fix-broken install' with no packages (or specify a solution).
 === capture file
--rw-r--r-- 1 root root 23726344 Dec 14 13:33 /tmp/part4-sensor.pcap
+-rw-r--r-- 1 root root 23784136 Dec 14 14:18 /tmp/part4-sensor.pcap
 === start the virtual display
 === open the capture
+/tmp/sens-wireshark.sh: line 24:  7237 Aborted                 (core dumped) wireshark -o "gui.window_title:part4-sensor.pcap on Ubuntu-Sensor" /tmp/part4-sensor.pcap > /tmp/wireshark.log 2>&1
 window=
-/tmp/sens-wireshark.sh: line 31: import: command not found
+/tmp/sens-wireshark.sh: line 35: import: command not found
 shot_rc=127
 ls: cannot access '/tmp/shot-wireshark-sensor.png': No such file or directory
 === tail of the wireshark log
-/tmp/sens-wireshark.sh: line 19: wireshark: command not found
+ ** (wireshark:7237) 14:28:20.557471 [GUI ERROR] -- This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+
+Available platform plugins are: linuxfb, minimal, offscreen, xcb, vkkhrdisplay.
+
+ ** (wireshark:7237) Aborting on fatal log level exception
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 scp: /tmp/shot-wireshark-sensor.png: No such file or directory
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.

@@ -2,16 +2,16 @@ Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hos
 Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
 ### the sensor interface on the host-only segment
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
-enp0s8           UP             10.10.10.30/24 fe80::a00:27ff:fe06:21b1/64 
+enp0s8           UP             10.10.10.30/24 fe80::a00:27ff:fe2a:78bb/64 
 no promisc flag
 ### tshark on the sensor
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 /usr/bin/tshark
 /usr/bin/dumpcap
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
-2420
-2420 tshark -i enp0s8 -w /tmp/part4-sensor.pcap -q
--rw------- 1 root root 256 Dec 14 13:19 /tmp/part4-sensor.pcap
+2427
+2427 tshark -i enp0s8 -w /tmp/part4-sensor.pcap -q
+-rw------- 1 root root 256 Dec 14 14:08 /tmp/part4-sensor.pcap
 Running as user "root" and group "root". This could be dangerous.
 Capturing on 'enp0s8'
 ### sshpass on kali (the exfiltration stage needs it)
@@ -19,32 +19,32 @@ Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hos
 Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
 [sudo] password for kali: /usr/bin/sshpass
 ### the attack, run from kali
-attack_rc=1
+attack_rc=0
 ### stop the sensor capture
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
--rw------- 1 root root 23726344 Dec 14 13:33 /tmp/part4-sensor.pcap
+-rw------- 1 root root 23784136 Dec 14 14:18 /tmp/part4-sensor.pcap
 Running as user "root" and group "root". This could be dangerous.
 Capturing on 'enp0s8'
-150113 packets captured
+150434 packets captured
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
-total 43712
--rw-r--r-- 1 runner runner 21032567 Dec 14 13:34 part4-kali.pcap
--rw-r--r-- 1 runner runner 23726344 Dec 14 13:34 part4-sensor.pcap
+total 43812
+-rw-r--r-- 1 runner runner 21075645 Dec 14 14:18 part4-kali.pcap
+-rw-r--r-- 1 runner runner 23784136 Dec 14 14:18 part4-sensor.pcap
 ### the attack log
-stty: 'standard input': Inappropriate ioctl for device
-stty: 'standard input': Inappropriate ioctl for device
-[4mmsf[0m exploit([1m[31mmulti/handler[0m) [0m> stty: 'standard input': Inappropriate ioctl for device
-=== 4.8 exfiltration of the marker file ===
-CNE417_EXFIL_MARKER lab evidence Mon Dec 14 01:26:51 PM UTC 2026
-listening on [any] 9001 ...
-
-ssh: connect to host 10.10.10.20 port 2220: Connection timed out
-ssh: connect to host 10.10.10.20 port 2220: Connection timed out
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+connect to [10.10.10.10] from (UNKNOWN) [10.10.10.20] 60181
+-rw-rw-r-- 1 vagrant vagrant 65 Dec 14 14:18 /tmp/exfil-marker.txt
 --- received on kali over netcat:
+CNE417_EXFIL_MARKER lab evidence Mon Dec 14 02:18:26 PM UTC 2026
 --- the same file over scp (encrypted):
-ssh: connect to host 10.10.10.20 port 2220: Connection timed out
-cat: /tmp/exfil-received-scp.txt: No such file or directory
+Warning: Permanently added '10.10.10.20' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+CNE417_EXFIL_MARKER lab evidence Mon Dec 14 02:18:26 PM UTC 2026
 === stop the capture ===
 File name:           /home/kali/cne417/pcaps/part4-custom-attack.pcap
 File type:           Wireshark/tcpdump/... - pcap
@@ -54,15 +54,15 @@ Packet size limit:   file hdr: 262144 bytes
 Number of packets:   150 k
 File size:           21 MB
 Data size:           18 MB
-Capture duration:    809.501786 seconds
-Earliest packet time: 2026-12-14 08:19:56.771265
-Latest packet time:   2026-12-14 08:33:26.273051
-Data byte rate:      23 kBps
-Data bit rate:       184 kbps
-Average packet size: 124.11 bytes
-Average packet rate: 185 packets/s
-SHA256:              2b20e09fe2b1fb7baadfbeb854c25efe3015e816ef4a3601d37bab6579f3ad57
-SHA1:                ab953ee8869c0ba43bf01614ea6dc82870dfa274
+Capture duration:    564.018910 seconds
+Earliest packet time: 2026-12-14 09:09:06.196155
+Latest packet time:   2026-12-14 09:18:30.215065
+Data byte rate:      33 kBps
+Data bit rate:       264 kbps
+Average packet size: 124.13 bytes
+Average packet rate: 266 packets/s
+SHA256:              1ca9a9db07ab3bd1150f233cbfbfdd57c516fc8e27c65c82e521c65f84a20b46
+SHA1:                8528366700228c5069592d794d1f091c53f4e8b7
 Strict time order:   False
 Number of interfaces in file: 1
 Interface #0 info:
@@ -71,4 +71,4 @@ Interface #0 info:
                      Time precision = microseconds (6)
                      Time ticks per second = 1000000
                      Number of stat entries = 0
-                     Number of packets = 150116
+                     Number of packets = 150398

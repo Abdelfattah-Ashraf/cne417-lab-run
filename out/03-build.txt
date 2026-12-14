@@ -8,12 +8,13 @@ Interface 'vboxnet0' was successfully created
 hostonly_if=vboxnet0
 VBoxManage: error: Code E_ACCESSDENIED (0x80070005) - Access denied (extended info not available)
 VBoxManage: error: Context: "EnableStaticIPConfig(Bstr(pszIp).raw(), Bstr(pszNetmask).raw())" at line 252 of file VBoxManageHostonly.cpp
-vboxnet0         DOWN           
+### if VBoxManage refuses (it does when VBoxSVC runs as the runner user), set the host address with iproute
+vboxnet0         DOWN           10.10.10.1/24 
 ### list hostonlyifs
 Name:            vboxnet0
 GUID:            effffff9-dae8-4abf-8000-0a0027000000
 DHCP:            Disabled
-IPAddress:       192.168.56.1
+IPAddress:       10.10.10.1
 NetworkMask:     255.255.255.0
 IPV6Address:     
 IPV6NetworkMaskPrefixLength: 0
@@ -24,11 +25,11 @@ Status:          Up
 VBoxNetworkName: HostInterfaceNetworking-vboxnet0
 
 Virtual machine 'Ubuntu-Sensor' is created and registered.
-UUID: d598aaa0-d5cd-4dd8-9f45-09e44ed9cbf5
+UUID: 028d46ef-8b3e-4e91-ae15-847c261454f0
 Settings file: '/home/runner/VirtualBox VMs/Ubuntu-Sensor/Ubuntu-Sensor.vbox'
-"Metasploitable3" {24a888c6-a014-4470-ba54-0c26116d9d11}
+"Metasploitable3" {5b0b8df6-f9e4-49bd-842c-0ae993820982}
 "kali-linux-2026.3-virtualbox-amd64" {2d792251-94c7-41f0-95e5-5ebf008983b2}
-"Ubuntu-Sensor" {d598aaa0-d5cd-4dd8-9f45-09e44ed9cbf5}
+"Ubuntu-Sensor" {028d46ef-8b3e-4e91-ae15-847c261454f0}
 ### nic2 settings of the three machines
 --- Metasploitable3
 hostonlyadapter2="vboxnet0"
@@ -43,7 +44,7 @@ nic2="hostonly"
 Name:            vboxnet0
 GUID:            effffff9-dae8-4abf-8000-0a0027000000
 DHCP:            Disabled
-IPAddress:       192.168.56.1
+IPAddress:       10.10.10.1
 NetworkMask:     255.255.255.0
 IPV6Address:     
 IPV6NetworkMaskPrefixLength: 0

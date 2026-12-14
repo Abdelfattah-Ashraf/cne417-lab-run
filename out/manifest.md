@@ -2,18 +2,18 @@
 
 | file | bytes | sha256 |
 |---|---|---|
-| artifacts/pcaps/part4-kali.pcap | 21032567 | 2b20e09fe2b1fb7baadfbeb854c25efe3015e816ef4a3601d37bab6579f3ad57 |
-| artifacts/pcaps/part4-sensor.pcap | 23726344 | 399b535f4a78478a3e18dff4663c7cbc2cfca0204f070ec6e10fd8f9fd796af2 |
-| out/01-host.txt | 100 | 46cc764adc91d7ac7c509913a411ad4a302153bcc8aee838168c5bf05281c38f |
-| out/02-download.txt | 7371 | 60354d5fb0bd21da6b179e4b1687965f2bdbd3f7f1e80c7d3891d94f3d5c8628 |
-| out/03-build.txt | 1990 | e4401291a067020f7f6cb3a204e46c369def5f73facb0f02d571bc09c04383e2 |
+| artifacts/pcaps/part4-kali.pcap | 21075645 | 1ca9a9db07ab3bd1150f233cbfbfdd57c516fc8e27c65c82e521c65f84a20b46 |
+| artifacts/pcaps/part4-sensor.pcap | 23784136 | 0854f6e5f79dee51551e99bc1816c09978f7bbe8bc38d40491d123f3a4b09ef4 |
+| out/01-host.txt | 120313 | e74ff7f283e8961de289a315b5468a997c6733ee2f29189593b6fa7fb1cd358b |
+| out/02-download.txt | 9009 | 646e55c46e0282528132053795885339ef37beedb7378f9062e4b1a09adbc2f4 |
+| out/03-build.txt | 2108 | 3f37ec91689ef3e9b9e595bd9214b8c3a66bbf35a4deb6fc6a67b0bb92c7dfff |
 | out/04-seed.txt | 7 | 3a84aabdfde499632f2b7b3f8b0f5999e84869b0d7b63da3e15283d374d240b8 |
-| out/05-boot.txt | 898 | a9123cab1129bc6e71ba03d302208b1b47ec93a5df4ea753d756fbfb7f56ba29 |
-| out/06-network.txt | 7271 | 41796b355ecc751cd8b570377fe5e48aa8541741303792d51887e3b71f2030ed |
-| out/07-part4-run.txt | 3599 | 17edd8e2b0c589204bb4ed06f5dd6687db50d749d5ea08f4219fea31dacbb37c |
-| out/07-part4.txt | 21302 | 5490db26ec52aefb3edfb22392456b91c23922dda10b8dadb12362d9fdbdc980 |
-| out/08-wireshark-sensor.txt | 3226 | 9ed30ab74ca2b93ba23c7ad37067b450c6fd3e311013195732d001654be95f2f |
-| out/manifest.md | 1158 | 3570f3903da9d9f2f9e57338577451405a55699ea8100c3868bb3dd1887b4c71 |
+| out/05-boot.txt | 898 | f5483562fbb58b6575ffea6e00b7f0834ef4c92a2e7d93e31abb2a707737d342 |
+| out/06-network.txt | 7271 | b6a91e0cb8f657f0a9d4bb0e8c4bff37b5d3450ba6d6c147a5c82e7b93701d1e |
+| out/07-part4-run.txt | 3765 | aa30a5861a013045ff60b2fd0cc5d6c0815ee57c461a50f0ad7f1c500aa60f2b |
+| out/07-part4.txt | 22553 | c7e8f8c97aa62d0de387053f74e016454323d3b7629c2bdd289e83bd680810ba |
+| out/08-wireshark-sensor.txt | 3909 | 5098cb920a4c76a4dabc905183833ea6ff2860b102f478fa426d89196cf56ae0 |
+| out/manifest.md | 1161 | a810d4ec31d3975ee3e1ee6b3985aa283ff8710559b308071d1abfd5d07c624d |
 
 ## nic2 evidence
 --- Metasploitable3

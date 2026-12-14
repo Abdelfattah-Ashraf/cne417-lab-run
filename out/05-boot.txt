@@ -10,7 +10,7 @@ VM "Ubuntu-Sensor" has been successfully started.
 Created symlink '/etc/systemd/system/multi-user.target.wants/ssh.service' → '/usr/lib/systemd/system/ssh.service'.
 SSH_OK
 kali ssh up
-"Metasploitable3" {24a888c6-a014-4470-ba54-0c26116d9d11}
+"Metasploitable3" {5b0b8df6-f9e4-49bd-842c-0ae993820982}
 "kali-linux-2026.3-virtualbox-amd64" {2d792251-94c7-41f0-95e5-5ebf008983b2}
-"Ubuntu-Sensor" {d598aaa0-d5cd-4dd8-9f45-09e44ed9cbf5}
+"Ubuntu-Sensor" {028d46ef-8b3e-4e91-ae15-847c261454f0}
 try 1 ms3=ok kali=ok ubuntu=ok
