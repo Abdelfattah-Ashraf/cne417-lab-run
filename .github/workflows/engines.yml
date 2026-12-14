@@ -63,6 +63,14 @@ jobs:
           cd out2/zeek && sudo /opt/zeek/bin/zeek -r ../../$PCAP local 2>&1 | tail -3
           cd ../..
           ls -l out2/snort out2/suricata out2/zeek | head -20
+      - name: 08 hand the outputs back to the runner user
+        if: always()
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" out out2 2>/dev/null
+          sudo chmod -R a+r out out2 2>/dev/null
+          ls -l out/snort out/suricata | head -10
+          wc -l out/snort/* out2/snort/* 2>/dev/null | tail -4
+
       - name: 09 upload
         if: always()
         uses: actions/upload-artifact@v4
