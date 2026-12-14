@@ -81,7 +81,10 @@ jobs:
             VBoxManage hostonlyif create 2>&1 | tail -2
             HONLY=$(VBoxManage list hostonlyifs | awk '/^Name:/{print $2; exit}'); echo "hostonly_if=$HONLY"
             sudo VBoxManage hostonlyif ipconfig "$HONLY" --ip 10.10.10.1 --netmask 255.255.255.0 2>&1 | tail -2
-            sudo ip link set "$HONLY" up 2>&1 | tail -1; ip -brief addr show "$HONLY" 2>&1
+            echo "### if VBoxManage refuses (it does when VBoxSVC runs as the runner user), set the host address with iproute"
+            sudo ip link set "$HONLY" up 2>&1 | tail -1
+            sudo ip addr replace 10.10.10.1/24 dev "$HONLY" 2>&1 | tail -1
+            ip -brief addr show "$HONLY" 2>&1
             echo "### list hostonlyifs"; VBoxManage list hostonlyifs
             VBoxManage createvm --name 'Ubuntu-Sensor' --ostype Ubuntu24_LTS_64 --register
             VBoxManage modifyvm 'Ubuntu-Sensor' --memory 1536 --cpus 1 --vram 16 --nic1 nat --nic2 hostonly --hostonlyadapter2 "$HONLY" --nicpromisc2 allow-all --graphicscontroller vmsvga
