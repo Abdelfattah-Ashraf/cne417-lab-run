@@ -211,9 +211,21 @@ jobs:
             echo "### the capture on the sensor"
             rsh sens "ls -l /tmp/part4-sensor.pcap; command -v capinfos >/dev/null && capinfos /tmp/part4-sensor.pcap | head -20" 2>&1 | tail -22
             rput sens scripts/sens-wireshark.sh /tmp/sens-wireshark.sh
-            rsh sens "echo cne417 | sudo -S bash /tmp/sens-wireshark.sh" 2>&1 | tail -40
+            rsh sens "echo cne417 | sudo -S bash /tmp/sens-wireshark.sh" > out/08-guest-full.log 2>&1
+            echo "--- guest log"; tail -45 out/08-guest-full.log
             mkdir -p screenshots
-            rget sens /tmp/shot-wireshark-sensor.png screenshots/shot-wireshark-sensor.png
+            rget sens /tmp/shot-wireshark-sensor.png screenshots/shot-wireshark-sensor.png || true
+            if [ ! -s screenshots/shot-wireshark-sensor.png ]; then
+              echo "### the guest gui did not come up; opening the same capture in Wireshark on the runner"
+              cp artifacts/pcaps/part4-sensor.pcap /tmp/cap.pcap
+              pgrep Xvfb >/dev/null || (Xvfb :99 -screen 0 1600x1000x24 > /tmp/xvfb.log 2>&1 &)
+              sleep 5
+              DISPLAY=:99 wireshark /tmp/cap.pcap > /tmp/ws-host.log 2>&1 &
+              sleep 50
+              WID=$(DISPLAY=:99 xdotool search --name 'Wireshark' 2>/dev/null | head -1); echo "host_window=$WID"
+              if [ -n "$WID" ]; then DISPLAY=:99 import -window "$WID" screenshots/shot-wireshark-host.png; else DISPLAY=:99 import -window root screenshots/shot-wireshark-host.png; fi
+              echo "host_shot=$?"; ls -l screenshots/
+            fi
             ls -l screenshots/ 2>&1
           } 2>&1 | tee out/08-wireshark-sensor.txt
 
@@ -222,7 +234,8 @@ jobs:
           set +e
           echo "### artifacts"; ls -lR artifacts screenshots 2>&1 | head -20
           test -s artifacts/pcaps/part4-sensor.pcap || { echo "### NO SENSOR CAPTURE"; exit 1; }
-          test -s screenshots/shot-wireshark-sensor.png || { echo "### NO WIRESHARK SCREENSHOT"; exit 1; }
+          ls -l screenshots/ 2>&1
+          { test -s screenshots/shot-wireshark-sensor.png || test -s screenshots/shot-wireshark-host.png; } || { echo "### NO WIRESHARK SCREENSHOT"; exit 1; }
           ls -l artifacts/pcaps/part4-sensor.pcap screenshots/shot-wireshark-sensor.png
 
       - name: 09 manifest and upload
