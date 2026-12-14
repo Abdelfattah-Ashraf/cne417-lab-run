@@ -1,0 +1,251 @@
+name: lab-p4-sensor
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - name: 00 kvm gate
+        run: |
+          set +e
+          echo "### kvm"; ls -l /dev/kvm 2>&1; egrep -c '(vmx|svm)' /proc/cpuinfo
+          if [ ! -e /dev/kvm ]; then echo "### NO KVM on this runner: the three VMs cannot boot in time, stopping here so a fresh runner can be tried"; exit 1; fi
+          test -r /dev/kvm -a -w /dev/kvm || { echo "### /dev/kvm not usable by this user"; exit 1; }
+
+      - name: 01 host prep
+        run: |
+          set +e
+          mkdir -p out screenshots
+          {
+            echo "### before"; df -h /
+            sudo rm -rf /usr/local/lib/android /opt/hostedtoolcache /usr/share/dotnet /opt/ghc /usr/local/share/boost /usr/local/.ghcup
+            sudo apt-get clean
+            sudo apt-get install -y sshpass > /dev/null 2>&1 || sudo apt-get update -qq > /dev/null 2>&1 && sudo apt-get install -y sshpass > /dev/null 2>&1
+            ls -l /usr/bin/sshpass || echo "### no sshpass on the runner"
+            echo "### swap"
+            sudo swapoff -a || true; sudo rm -f /swapfile
+            sudo dd if=/dev/zero of=/swapfile bs=1M count=6144 status=none
+            sudo chmod 600 /swapfile && sudo mkswap /swapfile >/dev/null && sudo swapon /swapfile
+            swapon --show
+            free -m
+            echo "### after"; df -h /
+            export DEBIAN_FRONTEND=noninteractive
+            sudo apt-get update -qq
+            sudo apt-get install -y linux-headers-$(uname -r) p7zip-full qemu-utils cloud-image-utils sshpass curl xvfb xterm x11-utils imagemagick xdotool openbox
+            echo "wireshark-common wireshark-common/install-setuid boolean false" | sudo debconf-set-selections
+            sudo apt-get install -y wireshark
+            which wireshark; wireshark --version | head -2
+            curl -fsSL https://www.virtualbox.org/download/oracle_vbox_2016.asc -o /tmp/oracle.asc
+            sudo gpg --dearmor --yes -o /usr/share/keyrings/oracle_vbox.gpg /tmp/oracle.asc
+            CODENAME=$(. /etc/os-release; echo $VERSION_CODENAME)
+            echo "deb [signed-by=/usr/share/keyrings/oracle_vbox.gpg] https://download.virtualbox.org/virtualbox/debian $CODENAME contrib" | sudo tee /etc/apt/sources.list.d/vbox.list
+            sudo apt-get update -qq
+            sudo apt-get install -y virtualbox-7.1
+            VBoxManage --version
+            sudo modprobe vboxdrv; sudo /sbin/vboxconfig 2>&1 | tail -3
+            df -h /
+          } 2>&1 | tee out/01-host.txt
+
+      - name: 02 guests download
+        run: |
+          set +e
+          {
+            curl -fL --retry 3 -o /tmp/ms3.box 'https://app.vagrantup.com/rapid7/boxes/metasploitable3-ub1404/versions/0.1.12-weekly/providers/virtualbox.box'
+            ls -l /tmp/ms3.box
+            mkdir -p /tmp/ms3 && tar -xf /tmp/ms3.box -C /tmp/ms3
+            KALI=$(curl -sSL https://cdimage.kali.org/current/ | grep -oE 'kali-linux-[0-9.]+-virtualbox-amd64\.7z' | sort -u | head -1)
+            echo "kali=$KALI"
+            curl -fL --retry 3 -o /tmp/kali.7z "https://cdimage.kali.org/current/$KALI"
+            7z x -y -o/tmp/kali /tmp/kali.7z > /tmp/7z.log 2>&1; echo "7z=$?"
+            curl -fL --retry 3 -o /tmp/noble.img https://cloud-images.ubuntu.com/noble/current/noble-server-cloudimg-amd64.img
+            ls -l /tmp/noble.img
+            df -h /
+          } 2>&1 | tee out/02-download.txt
+
+      - name: 03 build the three VMs
+        run: |
+          set +e
+          {
+            VBoxManage import /tmp/ms3/box.ovf --vsys 0 --vmname Metasploitable3 2>&1 | tail -2
+            KVBOX=$(find /tmp/kali -name '*.vbox' | head -1)
+            VBoxManage registervm "$KVBOX"
+            KALINAME=$(basename "$KVBOX" .vbox); echo "kaliname=$KALINAME"
+            qemu-img convert -O vdi /tmp/noble.img /tmp/ubuntu.vdi; echo "convert=$?"
+            echo "### host-only network for the lab segment"
+            VBoxManage hostonlyif create 2>&1 | tail -2
+            HONLY=$(VBoxManage list hostonlyifs | awk '/^Name:/{print $2; exit}'); echo "hostonly_if=$HONLY"
+            VBoxManage hostonlyif ipconfig "$HONLY" --ip 10.10.10.1 --netmask 255.255.255.0 2>&1 | tail -2
+            echo "### list hostonlyifs"; VBoxManage list hostonlyifs
+            VBoxManage createvm --name 'Ubuntu-Sensor' --ostype Ubuntu24_LTS_64 --register
+            VBoxManage modifyvm 'Ubuntu-Sensor' --memory 1536 --cpus 1 --vram 16 --nic1 nat --nic2 hostonly --hostonlyadapter2 "$HONLY" --nicpromisc2 allow-all --graphicscontroller vmsvga
+            VBoxManage storagectl 'Ubuntu-Sensor' --name SATA --add sata --controller IntelAhci --portcount 2
+            VBoxManage storageattach 'Ubuntu-Sensor' --storagectl SATA --port 0 --device 0 --type hdd --medium /tmp/ubuntu.vdi
+            VBoxManage modifyvm Metasploitable3 --nic1 nat --nic2 hostonly --hostonlyadapter2 "$HONLY" --nicpromisc2 allow-all --memory 1280
+            VBoxManage modifyvm "$KALINAME" --nic1 nat --nic2 hostonly --hostonlyadapter2 "$HONLY" --nicpromisc2 allow-all --memory 2048
+            VBoxManage modifyvm Metasploitable3 --natpf1 'ssh,tcp,,2220,,22'
+            VBoxManage modifyvm "$KALINAME" --natpf1 'ssh,tcp,,2222,,22'
+            VBoxManage modifyvm 'Ubuntu-Sensor' --natpf1 'ssh,tcp,,2230,,22'
+            VBoxManage list vms
+            echo "### nic2 settings of the three machines"
+            for v in Metasploitable3 "$KALINAME" 'Ubuntu-Sensor'; do
+              echo "--- $v"
+              VBoxManage showvminfo "$v" --machinereadable | grep -E '^nic2=|^hostonlyadapter2=|^intnet2=|^nicpromisc2='
+            done
+            echo "### hostonlyifs after configuration"
+            VBoxManage list hostonlyifs
+          } 2>&1 | tee out/03-build.txt
+
+      - name: 04 cloud-init seed
+        run: |
+          set +e
+          {
+            echo 'I2Nsb3VkLWNvbmZpZwpob3N0bmFtZTogc2Vuc29yCnVzZXJzOgogIC0gbmFtZTogbGFiCiAgICBzdWRvOiBBTEw9KEFMTCkgTk9QQVNTV0Q6QUxMCiAgICBzaGVsbDogL2Jpbi9iYXNoCiAgICBsb2NrX3Bhc3N3ZDogZmFsc2UKICAgIHBsYWluX3RleHRfcGFzc3dkOiAnY25lNDE3Jwpzc2hfcHdhdXRoOiB0cnVlCmNocGFzc3dkOgogIGV4cGlyZTogZmFsc2UKICB1c2VyczoKICAgIC0ge25hbWU6IGxhYiwgcGFzc3dvcmQ6IGNuZTQxNywgdHlwZTogdGV4dH0KICAgIC0ge25hbWU6IHJvb3QsIHBhc3N3b3JkOiBjbmU0MTcsIHR5cGU6IHRleHR9CndyaXRlX2ZpbGVzOgogIC0gcGF0aDogL2V0Yy9uZXRwbGFuLzk5LWxhYm5ldC55YW1sCiAgICBwZXJtaXNzaW9uczogJzA2MDAnCiAgICBjb250ZW50OiB8CiAgICAgIG5ldHdvcms6CiAgICAgICAgdmVyc2lvbjogMgogICAgICAgIGV0aGVybmV0czoKICAgICAgICAgIGVucDBzODoKICAgICAgICAgICAgYWRkcmVzc2VzOiBbMTAuMTAuMTAuMzAvMjRdCiAgICAgICAgICAgIGRoY3A0OiBubwpydW5jbWQ6CiAgLSBuZXRwbGFuIGFwcGx5CiAgLSBzeXN0ZW1jdGwgZW5hYmxlIHNzaAogIC0gc3lzdGVtY3RsIHN0YXJ0IHNzaAo=' | base64 -d > /tmp/user-data
+            echo 'instance-id: sensor-1' > /tmp/meta-data
+            cloud-localds /tmp/seed.iso /tmp/user-data /tmp/meta-data; echo "seed=$?"
+            VBoxManage storagectl 'Ubuntu-Sensor' --name IDE --add ide --controller PIIX4 2>&1 | tail -1
+            VBoxManage storageattach 'Ubuntu-Sensor' --storagectl IDE --port 0 --device 0 --type dvddrive --medium /tmp/seed.iso
+          } 2>&1 | tee out/04-seed.txt
+
+      - name: 05 boot and wait for ssh
+        run: |
+          set +e
+          {
+            KALINAME=$(VBoxManage list vms | grep -oE 'kali-linux-[^"]+' | head -1)
+            echo "kaliname=$KALINAME"
+            VBoxManage startvm Metasploitable3 --type headless
+            VBoxManage startvm "$KALINAME" --type headless
+            VBoxManage startvm 'Ubuntu-Sensor' --type headless
+            sleep 90
+            echo "### enable ssh inside kali (guest additions)"
+            for i in 1 2 3 4 5; do
+              VBoxManage guestcontrol "$KALINAME" run --exe /bin/bash --username kali --password kali --wait-stdout -- -c "echo kali | sudo -S systemctl enable --now ssh; echo kali | sudo -S sed -i 's/^#*PasswordAuthentication.*/PasswordAuthentication yes/' /etc/ssh/sshd_config; echo kali | sudo -S systemctl restart ssh" 2>&1 | tail -5
+              sleep 10
+              timeout 10 sshpass -p kali ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=8 -p 2222 kali@127.0.0.1 'echo SSH_OK' 2>&1 | tail -1
+              if timeout 10 sshpass -p kali ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=8 -p 2222 kali@127.0.0.1 'true' 2>/dev/null; then echo "kali ssh up"; break; fi
+              sleep 10
+            done
+            VBoxManage list runningvms
+            SSHO="-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=8"
+            for i in $(seq 1 40); do
+              M=$(timeout 15 sshpass -p vagrant ssh $SSHO -p 2220 vagrant@127.0.0.1 'echo ok' 2>/dev/null)
+              K=$(timeout 15 sshpass -p kali ssh $SSHO -p 2222 kali@127.0.0.1 'echo ok' 2>/dev/null)
+              U=$(timeout 15 sshpass -p cne417 ssh $SSHO -p 2230 lab@127.0.0.1 'echo ok' 2>/dev/null)
+              echo "try $i ms3=$M kali=$K ubuntu=$U"
+              [ "$M" = "ok" ] && [ "$K" = "ok" ] && [ "$U" = "ok" ] && break
+              sleep 15
+            done
+          } 2>&1 | tee out/05-boot.txt
+
+      - name: 06 static addressing and ping matrix
+        run: |
+          set +e
+          . scripts/sshx.sh
+          sshd_wait_all
+          SSHO="-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=10"
+          {
+            echo "### before"
+            sshpass -p kali ssh $SSHO -p 2222 kali@127.0.0.1 'ip -brief addr'
+            sshpass -p vagrant ssh $SSHO -p 2220 vagrant@127.0.0.1 'ip addr'
+            sshpass -p cne417 ssh $SSHO -p 2230 lab@127.0.0.1 'ip -brief addr'
+            echo "### copy helper scripts"
+            sshpass -p kali scp -O $SSHO -P 2222 scripts/kali-net.sh kali@127.0.0.1:/tmp/ && echo kali-scp=ok
+            sshpass -p vagrant scp -O $SSHO -P 2220 scripts/ms3-net.sh vagrant@127.0.0.1:/tmp/ && echo ms3-scp=ok
+            echo "### kali static"
+            sshpass -p kali ssh $SSHO -p 2222 kali@127.0.0.1 "echo kali | sudo -S bash /tmp/kali-net.sh"
+            echo "### ms3 static"
+            sshpass -p vagrant ssh $SSHO -p 2220 vagrant@127.0.0.1 "echo vagrant | sudo -S bash /tmp/ms3-net.sh"
+            echo "### sensor addressing (cloud-init netplan)"
+            sshpass -p cne417 ssh $SSHO -p 2230 lab@127.0.0.1 'ip -brief addr; echo cne417 | sudo -S cat /etc/netplan/99-labnet.yaml'
+            echo "### ping matrix"
+            echo "--- sensor to kali and target"
+            sshpass -p cne417 ssh $SSHO -p 2230 lab@127.0.0.1 'ping -c 2 10.10.10.10; ping -c 2 10.10.10.20'
+            echo "--- kali to target and sensor"
+            sshpass -p kali ssh $SSHO -p 2222 kali@127.0.0.1 'ping -c 2 10.10.10.20; ping -c 2 10.10.10.30'
+            echo "--- target to kali and sensor"
+            sshpass -p vagrant ssh $SSHO -p 2220 vagrant@127.0.0.1 'ping -c 2 10.10.10.10; ping -c 2 10.10.10.30'
+          } 2>&1 | tee out/06-network.txt
+
+      - name: 07 part 4 attack, captured on the sensor
+        run: |
+          set +e
+          . scripts/sshx.sh
+          {
+            sshd_wait_all
+            rput kali scripts/part4.rc /tmp/part4.rc
+            rput kali scripts/part4.sh /tmp/part4.sh
+            echo "### the sensor interface on the host-only segment"
+            rsh sens "ip -brief addr show dev enp0s8; ip -o link show dev enp0s8 | grep -o PROMISC || echo 'no promisc flag'" 2>&1 | tail -3
+            echo "### tshark on the sensor"
+            rsh sens "command -v tshark || (echo cne417 | sudo -S DEBIAN_FRONTEND=noninteractive apt-get install -y tshark > /tmp/tshark-install.log 2>&1); command -v tshark" 2>&1 | tail -3
+            rsh sens "echo cne417 | sudo -S pkill -f 'tshark -i enp0s8'; sleep 1; echo cne417 | sudo -S rm -f /tmp/part4-sensor.pcap /tmp/part4-sensor-tshark.log; echo cne417 | sudo -S setsid nohup tshark -i enp0s8 -w /tmp/part4-sensor.pcap -q > /tmp/part4-sensor-tshark.log 2>&1 < /dev/null & sleep 8; echo cne417 | sudo -S pgrep -af 'tshark -i enp0s8' | head -3; echo cne417 | sudo -S ls -l /tmp/part4-sensor.pcap" 2>&1 | tail -5
+            echo "### the attack, run from kali"
+            RSH_TIMEOUT=2700 RSH_RETRIES=1 rsh kali 'echo kali | sudo -S bash /tmp/part4.sh' > out/07-part4.txt 2>&1
+            echo "attack_rc=$?"
+            echo "### stop the sensor capture"
+            rsh sens "echo cne417 | sudo -S pkill -INT -f 'tshark -i enp0s8'; sleep 6; echo cne417 | sudo -S ls -l /tmp/part4-sensor.pcap; echo cne417 | sudo -S chmod a+r /tmp/part4-sensor.pcap; echo cne417 | sudo -S tail -3 /tmp/part4-sensor-tshark.log" 2>&1 | tail -6
+            mkdir -p artifacts/pcaps
+            rget sens /tmp/part4-sensor.pcap artifacts/pcaps/part4-sensor.pcap
+            rget kali /home/kali/cne417/pcaps/part4-custom-attack.pcap artifacts/pcaps/part4-kali.pcap
+            ls -l artifacts/pcaps 2>&1
+            echo "### the attack log"; tail -40 out/07-part4.txt
+          } 2>&1 | tee out/07-part4-run.txt
+
+      - name: 08 wireshark gui on the sensor
+        run: |
+          set +e
+          . scripts/sshx.sh
+          sshd_wait_all
+          {
+            echo "### the capture on the sensor"
+            rsh sens "ls -l /tmp/part4-sensor.pcap; command -v capinfos >/dev/null && capinfos /tmp/part4-sensor.pcap | head -20" 2>&1 | tail -22
+            rput sens scripts/sens-wireshark.sh /tmp/sens-wireshark.sh
+            rsh sens "echo cne417 | sudo -S bash /tmp/sens-wireshark.sh" 2>&1 | tail -40
+            mkdir -p screenshots
+            rget sens /tmp/shot-wireshark-sensor.png screenshots/shot-wireshark-sensor.png
+            ls -l screenshots/ 2>&1
+          } 2>&1 | tee out/08-wireshark-sensor.txt
+
+      - name: 09 manifest and upload
+        if: always()
+        run: |
+          set +e
+          mkdir -p out screenshots artifacts
+          {
+            echo "# lab run manifest"
+            echo
+            echo "| file | bytes | sha256 |"
+            echo "|---|---|---|"
+            find artifacts screenshots out -type f -size +0 2>/dev/null | sort | while read f; do
+              echo "| $f | $(stat -c%s "$f") | $(sha256sum "$f" | cut -d' ' -f1) |"
+            done
+            echo
+            echo "## nic2 evidence"
+            grep -E '^--- |^nic2=|^hostonlyadapter2=|^nicpromisc2=' out/03-build.txt 2>/dev/null
+          } > out/manifest.md
+          cat out/manifest.md | head -40
+
+      - name: 90 upload
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab-p4-sensor
+          path: |
+            out/
+            screenshots/
+            artifacts/
+          if-no-files-found: warn
+
+      - name: 91 commit
+        if: always()
+        continue-on-error: true
+        run: |
+          set +e
+          git config user.name "lab-run"; git config user.email "lab-run@users.noreply.github.com"
+          git add -f out screenshots artifacts
+          git commit -m "lab-p4-sensor $(date -u +%FT%TZ)"; echo "commit=$?"
+          git pull --rebase -q origin main 2>&1 | tail -2
+          git push origin HEAD:main; echo "push=$?"
