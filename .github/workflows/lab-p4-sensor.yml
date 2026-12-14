@@ -77,6 +77,7 @@ jobs:
             VBoxManage registervm "$KVBOX"
             KALINAME=$(basename "$KVBOX" .vbox); echo "kaliname=$KALINAME"
             qemu-img convert -O vdi /tmp/noble.img /tmp/ubuntu.vdi; echo "convert=$?"
+            VBoxManage modifymedium /tmp/ubuntu.vdi --resize 14336 2>&1 | tail -1; echo "resize=$?"
             echo "### host-only network for the lab segment"
             VBoxManage hostonlyif create 2>&1 | tail -2
             HONLY=$(VBoxManage list hostonlyifs | awk '/^Name:/{print $2; exit}'); echo "hostonly_if=$HONLY"
@@ -223,7 +224,7 @@ jobs:
               DISPLAY=:99 wireshark /tmp/cap.pcap > /tmp/ws-host.log 2>&1 &
               sleep 50
               WID=$(DISPLAY=:99 xdotool search --name 'Wireshark' 2>/dev/null | head -1); echo "host_window=$WID"
-              if [ -n "$WID" ]; then DISPLAY=:99 import -window "$WID" screenshots/shot-wireshark-host.png; else DISPLAY=:99 import -window root screenshots/shot-wireshark-host.png; fi
+              DISPLAY=:99 import -window root screenshots/shot-wireshark-host.png; echo "root_shot=$?"
               echo "host_shot=$?"; ls -l screenshots/
             fi
             ls -l screenshots/ 2>&1
