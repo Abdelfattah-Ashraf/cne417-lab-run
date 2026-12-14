@@ -2,55 +2,48 @@ Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hos
 Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
 ### the sensor interface on the host-only segment
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
-enp0s8           UP             10.10.10.30/24 fe80::a00:27ff:fe57:c816/64 
+enp0s8           UP             10.10.10.30/24 fe80::a00:27ff:fe06:21b1/64 
 no promisc flag
 ### tshark on the sensor
-[rsh sens try 5 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
-[rsh sens try 6 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
-[rsh sens try 3 rc=255: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
-[rsh sens try 4 rc=255: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
-[rsh sens try 5 rc=255: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
-[rsh sens try 6 rc=255: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
+/usr/bin/tshark
+/usr/bin/dumpcap
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
-### the attack, run from kali
-attack_rc=0
-### stop the sensor capture
-[rsh sens try 5 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
-[rsh sens try 6 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
-Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
-ls: cannot access '/tmp/part4-sensor.pcap': No such file or directory
-chmod: cannot access '/tmp/part4-sensor.pcap': No such file or directory
-tail: cannot open '/tmp/part4-sensor-tshark.log' for reading: No such file or directory
-Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
-scp: /tmp/part4-sensor.pcap: No such file or directory
-Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
-scp: /tmp/part4-sensor.pcap: No such file or directory
-Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
-scp: /tmp/part4-sensor.pcap: No such file or directory
-Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
-scp: /tmp/part4-sensor.pcap: No such file or directory
-Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
-scp: /tmp/part4-sensor.pcap: No such file or directory
-Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
-scp: /tmp/part4-sensor.pcap: No such file or directory
-[rget sens /tmp/part4-sensor.pcap failed]
+2420
+2420 tshark -i enp0s8 -w /tmp/part4-sensor.pcap -q
+-rw------- 1 root root 256 Dec 14 13:19 /tmp/part4-sensor.pcap
+Running as user "root" and group "root". This could be dangerous.
+Capturing on 'enp0s8'
+### sshpass on kali (the exfiltration stage needs it)
 Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
-total 20536
--rw-r--r-- 1 runner runner 21027273 Dec 14 12:45 part4-kali.pcap
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+[sudo] password for kali: /usr/bin/sshpass
+### the attack, run from kali
+attack_rc=1
+### stop the sensor capture
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+-rw------- 1 root root 23726344 Dec 14 13:33 /tmp/part4-sensor.pcap
+Running as user "root" and group "root". This could be dangerous.
+Capturing on 'enp0s8'
+150113 packets captured
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+total 43712
+-rw-r--r-- 1 runner runner 21032567 Dec 14 13:34 part4-kali.pcap
+-rw-r--r-- 1 runner runner 23726344 Dec 14 13:34 part4-sensor.pcap
 ### the attack log
-[-] Please specify valid session identifier(s) using -i
-resource (/tmp/part4.rc)> spool off
-[*] Spooling is now disabled
-resource (/tmp/part4.rc)> exit
+stty: 'standard input': Inappropriate ioctl for device
+stty: 'standard input': Inappropriate ioctl for device
+[4mmsf[0m exploit([1m[31mmulti/handler[0m) [0m> stty: 'standard input': Inappropriate ioctl for device
 === 4.8 exfiltration of the marker file ===
-CNE417_EXFIL_MARKER lab evidence Mon Dec 14 12:42:18 PM UTC 2026
+CNE417_EXFIL_MARKER lab evidence Mon Dec 14 01:26:51 PM UTC 2026
 listening on [any] 9001 ...
-/tmp/part4.sh: line 28: sshpass: command not found
-/tmp/part4.sh: line 29: sshpass: command not found
+
+ssh: connect to host 10.10.10.20 port 2220: Connection timed out
+ssh: connect to host 10.10.10.20 port 2220: Connection timed out
 --- received on kali over netcat:
 --- the same file over scp (encrypted):
-/tmp/part4.sh: line 33: sshpass: command not found
+ssh: connect to host 10.10.10.20 port 2220: Connection timed out
 cat: /tmp/exfil-received-scp.txt: No such file or directory
 === stop the capture ===
 File name:           /home/kali/cne417/pcaps/part4-custom-attack.pcap
@@ -58,19 +51,19 @@ File type:           Wireshark/tcpdump/... - pcap
 File encapsulation:  Ethernet
 File timestamp precision:  microseconds (6)
 Packet size limit:   file hdr: 262144 bytes
-Number of packets:   149 k
+Number of packets:   150 k
 File size:           21 MB
 Data size:           18 MB
-Capture duration:    392.308775 seconds
-Earliest packet time: 2026-12-14 07:35:40.744246
-Latest packet time:   2026-12-14 07:42:13.053021
-Data byte rate:      47 kBps
-Data bit rate:       379 kbps
-Average packet size: 124.27 bytes
-Average packet rate: 382 packets/s
-SHA256:              adfd379183e9a9305a9a73719b55f69698565faea72fa607b4edbe9944e15bda
-SHA1:                7b49f22cf1874a11b46d2c5e211317b1e7d2f72e
-Strict time order:   True
+Capture duration:    809.501786 seconds
+Earliest packet time: 2026-12-14 08:19:56.771265
+Latest packet time:   2026-12-14 08:33:26.273051
+Data byte rate:      23 kBps
+Data bit rate:       184 kbps
+Average packet size: 124.11 bytes
+Average packet rate: 185 packets/s
+SHA256:              2b20e09fe2b1fb7baadfbeb854c25efe3015e816ef4a3601d37bab6579f3ad57
+SHA1:                ab953ee8869c0ba43bf01614ea6dc82870dfa274
+Strict time order:   False
 Number of interfaces in file: 1
 Interface #0 info:
                      Encapsulation = Ethernet (1 - ether)
@@ -78,4 +71,4 @@ Interface #0 info:
                      Time precision = microseconds (6)
                      Time ticks per second = 1000000
                      Number of stat entries = 0
-                     Number of packets = 149910
+                     Number of packets = 150116

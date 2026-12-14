@@ -24,11 +24,11 @@ Status:          Up
 VBoxNetworkName: HostInterfaceNetworking-vboxnet0
 
 Virtual machine 'Ubuntu-Sensor' is created and registered.
-UUID: 6f483da0-be12-4b8c-a3cc-499cb7f7637e
+UUID: d598aaa0-d5cd-4dd8-9f45-09e44ed9cbf5
 Settings file: '/home/runner/VirtualBox VMs/Ubuntu-Sensor/Ubuntu-Sensor.vbox'
-"Metasploitable3" {f1272eee-e735-4072-abde-123c492f478a}
+"Metasploitable3" {24a888c6-a014-4470-ba54-0c26116d9d11}
 "kali-linux-2026.3-virtualbox-amd64" {2d792251-94c7-41f0-95e5-5ebf008983b2}
-"Ubuntu-Sensor" {6f483da0-be12-4b8c-a3cc-499cb7f7637e}
+"Ubuntu-Sensor" {d598aaa0-d5cd-4dd8-9f45-09e44ed9cbf5}
 ### nic2 settings of the three machines
 --- Metasploitable3
 hostonlyadapter2="vboxnet0"

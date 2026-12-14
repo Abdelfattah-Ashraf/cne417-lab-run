@@ -1,8 +1,8 @@
 ### before
 Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
 lo               UNKNOWN        127.0.0.1/8 ::1/128 
-eth0             UP             10.0.2.15/24 fd17:625c:f037:2:185a:8ee6:e2a4:662a/64 fe80::f62b:4604:b918:96bd/64 
-eth1             UP             192.168.56.101/24 fe80::4401:e9f3:9207:e036/64 
+eth0             UP             10.0.2.15/24 fd17:625c:f037:2:d23d:e5f7:9840:4e34/64 fe80::424:afd9:3cbe:b448/64 
+eth1             UP             192.168.56.101/24 fe80::4644:cc43:b2da:4a4d/64 
 Warning: Permanently added '[127.0.0.1]:2220' (ED25519) to the list of known hosts.
 ** WARNING: connection is not using a post-quantum key exchange algorithm.
 ** This session may be vulnerable to "store now, decrypt later" attacks.
@@ -14,31 +14,31 @@ Warning: Permanently added '[127.0.0.1]:2220' (ED25519) to the list of known hos
     inet6 ::1/128 scope host 
        valid_lft forever preferred_lft forever
 2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
-    link/ether 08:00:27:48:6b:f7 brd ff:ff:ff:ff:ff:ff
+    link/ether 08:00:27:63:f9:0d brd ff:ff:ff:ff:ff:ff
     inet 10.0.2.15/24 brd 10.0.2.255 scope global eth0
        valid_lft forever preferred_lft forever
-    inet6 fd17:625c:f037:2:1412:af1d:fd9d:b533/64 scope global temporary dynamic 
-       valid_lft 86297sec preferred_lft 14297sec
-    inet6 fd17:625c:f037:2:a00:27ff:fe48:6bf7/64 scope global dynamic 
-       valid_lft 86297sec preferred_lft 14297sec
-    inet6 fe80::a00:27ff:fe48:6bf7/64 scope link 
+    inet6 fd17:625c:f037:2:69d4:df9b:50ff:ab4/64 scope global temporary dynamic 
+       valid_lft 86299sec preferred_lft 14299sec
+    inet6 fd17:625c:f037:2:a00:27ff:fe63:f90d/64 scope global dynamic 
+       valid_lft 86299sec preferred_lft 14299sec
+    inet6 fe80::a00:27ff:fe63:f90d/64 scope link 
        valid_lft forever preferred_lft forever
 3: eth1: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default qlen 1000
-    link/ether 08:00:27:11:f9:5d brd ff:ff:ff:ff:ff:ff
+    link/ether 08:00:27:4d:c5:a5 brd ff:ff:ff:ff:ff:ff
 4: docker0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default 
-    link/ether 02:42:19:8b:50:8c brd ff:ff:ff:ff:ff:ff
+    link/ether 02:42:62:01:88:e2 brd ff:ff:ff:ff:ff:ff
     inet 172.17.0.1/16 brd 172.17.255.255 scope global docker0
        valid_lft forever preferred_lft forever
-    inet6 fe80::42:19ff:fe8b:508c/64 scope link 
+    inet6 fe80::42:62ff:fe01:88e2/64 scope link 
        valid_lft forever preferred_lft forever
-6: veth1aeae34: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master docker0 state UP group default 
-    link/ether a6:8e:ae:2a:81:33 brd ff:ff:ff:ff:ff:ff
-    inet6 fe80::a48e:aeff:fe2a:8133/64 scope link 
+6: veth1cc57ce: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master docker0 state UP group default 
+    link/ether ce:2d:4a:9f:84:c0 brd ff:ff:ff:ff:ff:ff
+    inet6 fe80::cc2d:4aff:fe9f:84c0/64 scope link 
        valid_lft forever preferred_lft forever
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 lo               UNKNOWN        127.0.0.1/8 ::1/128 
-enp0s3           UP             10.0.2.15/24 metric 100 fd17:625c:f037:2:a00:27ff:fe00:a12d/64 fe80::a00:27ff:fe00:a12d/64 
-enp0s8           UP             10.10.10.30/24 fe80::a00:27ff:fe57:c816/64 
+enp0s3           UP             10.0.2.15/24 metric 100 fd17:625c:f037:2:a00:27ff:feb3:c2a4/64 fe80::a00:27ff:feb3:c2a4/64 
+enp0s8           UP             10.10.10.30/24 fe80::a00:27ff:fe06:21b1/64 
 ### copy helper scripts
 Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
 kali-scp=ok
@@ -50,11 +50,11 @@ ms3-scp=ok
 ### kali static
 Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
 [sudo] password for kali: iface=eth1
-Connection 'labnet' (b1bd0173-7d64-4e28-96be-26d35c729a2d) successfully added.
+Connection 'labnet' (a48752a4-aed6-4e35-9428-f600e4d86a8f) successfully added.
 Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/4)
 lo               UNKNOWN        127.0.0.1/8 ::1/128 
-eth0             UP             10.0.2.15/24 fd17:625c:f037:2:185a:8ee6:e2a4:662a/64 fe80::f62b:4604:b918:96bd/64 
-eth1             UP             10.10.10.10/24 fe80::bed1:47c1:bfa:770b/64 
+eth0             UP             10.0.2.15/24 fd17:625c:f037:2:d23d:e5f7:9840:4e34/64 fe80::424:afd9:3cbe:b448/64 
+eth1             UP             10.10.10.10/24 fe80::e465:f053:793c:1dee/64 
 ### ms3 static
 Warning: Permanently added '[127.0.0.1]:2220' (ED25519) to the list of known hosts.
 ** WARNING: connection is not using a post-quantum key exchange algorithm.
@@ -66,8 +66,8 @@ Option "-brief" is unknown, try "ip -help".
 ### sensor addressing (cloud-init netplan)
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 lo               UNKNOWN        127.0.0.1/8 ::1/128 
-enp0s3           UP             10.0.2.15/24 metric 100 fd17:625c:f037:2:a00:27ff:fe00:a12d/64 fe80::a00:27ff:fe00:a12d/64 
-enp0s8           UP             10.10.10.30/24 fe80::a00:27ff:fe57:c816/64 
+enp0s3           UP             10.0.2.15/24 metric 100 fd17:625c:f037:2:a00:27ff:feb3:c2a4/64 fe80::a00:27ff:feb3:c2a4/64 
+enp0s8           UP             10.10.10.30/24 fe80::a00:27ff:fe06:21b1/64 
 network:
   version: 2
   ethernets:
@@ -78,51 +78,51 @@ network:
 --- sensor to kali and target
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 PING 10.10.10.10 (10.10.10.10) 56(84) bytes of data.
-64 bytes from 10.10.10.10: icmp_seq=1 ttl=64 time=1.24 ms
-64 bytes from 10.10.10.10: icmp_seq=2 ttl=64 time=1.84 ms
+64 bytes from 10.10.10.10: icmp_seq=1 ttl=64 time=2.03 ms
+64 bytes from 10.10.10.10: icmp_seq=2 ttl=64 time=1.02 ms
 
 --- 10.10.10.10 ping statistics ---
-2 packets transmitted, 2 received, 0% packet loss, time 1002ms
-rtt min/avg/max/mdev = 1.238/1.538/1.838/0.300 ms
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+rtt min/avg/max/mdev = 1.024/1.524/2.025/0.500 ms
 PING 10.10.10.20 (10.10.10.20) 56(84) bytes of data.
-64 bytes from 10.10.10.20: icmp_seq=1 ttl=64 time=1.06 ms
-64 bytes from 10.10.10.20: icmp_seq=2 ttl=64 time=0.696 ms
+64 bytes from 10.10.10.20: icmp_seq=1 ttl=64 time=1.18 ms
+64 bytes from 10.10.10.20: icmp_seq=2 ttl=64 time=0.882 ms
 
 --- 10.10.10.20 ping statistics ---
 2 packets transmitted, 2 received, 0% packet loss, time 1001ms
-rtt min/avg/max/mdev = 0.696/0.877/1.058/0.181 ms
+rtt min/avg/max/mdev = 0.882/1.031/1.180/0.149 ms
 --- kali to target and sensor
 Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
 PING 10.10.10.20 (10.10.10.20) 56(84) bytes of data.
-64 bytes from 10.10.10.20: icmp_seq=1 ttl=64 time=1.61 ms
-64 bytes from 10.10.10.20: icmp_seq=2 ttl=64 time=0.791 ms
+64 bytes from 10.10.10.20: icmp_seq=1 ttl=64 time=2.27 ms
+64 bytes from 10.10.10.20: icmp_seq=2 ttl=64 time=0.944 ms
 
 --- 10.10.10.20 ping statistics ---
 2 packets transmitted, 2 received, 0% packet loss, time 1002ms
-rtt min/avg/max/mdev = 0.791/1.200/1.610/0.409 ms
+rtt min/avg/max/mdev = 0.944/1.608/2.273/0.664 ms
 PING 10.10.10.30 (10.10.10.30) 56(84) bytes of data.
-64 bytes from 10.10.10.30: icmp_seq=1 ttl=64 time=1.93 ms
-64 bytes from 10.10.10.30: icmp_seq=2 ttl=64 time=2.98 ms
+64 bytes from 10.10.10.30: icmp_seq=1 ttl=64 time=1.53 ms
+64 bytes from 10.10.10.30: icmp_seq=2 ttl=64 time=1.45 ms
 
 --- 10.10.10.30 ping statistics ---
-2 packets transmitted, 2 received, 0% packet loss, time 1002ms
-rtt min/avg/max/mdev = 1.930/2.457/2.984/0.527 ms
+2 packets transmitted, 2 received, 0% packet loss, time 1003ms
+rtt min/avg/max/mdev = 1.449/1.491/1.534/0.042 ms
 --- target to kali and sensor
 Warning: Permanently added '[127.0.0.1]:2220' (ED25519) to the list of known hosts.
 ** WARNING: connection is not using a post-quantum key exchange algorithm.
 ** This session may be vulnerable to "store now, decrypt later" attacks.
 ** The server may need to be upgraded. See https://openssh.com/pq.html
 PING 10.10.10.10 (10.10.10.10) 56(84) bytes of data.
-64 bytes from 10.10.10.10: icmp_seq=1 ttl=64 time=0.566 ms
-64 bytes from 10.10.10.10: icmp_seq=2 ttl=64 time=0.619 ms
+64 bytes from 10.10.10.10: icmp_seq=1 ttl=64 time=0.850 ms
+64 bytes from 10.10.10.10: icmp_seq=2 ttl=64 time=0.956 ms
 
 --- 10.10.10.10 ping statistics ---
 2 packets transmitted, 2 received, 0% packet loss, time 1001ms
-rtt min/avg/max/mdev = 0.566/0.592/0.619/0.035 ms
+rtt min/avg/max/mdev = 0.850/0.903/0.956/0.053 ms
 PING 10.10.10.30 (10.10.10.30) 56(84) bytes of data.
-64 bytes from 10.10.10.30: icmp_seq=1 ttl=64 time=1.43 ms
-64 bytes from 10.10.10.30: icmp_seq=2 ttl=64 time=2.49 ms
+64 bytes from 10.10.10.30: icmp_seq=1 ttl=64 time=1.97 ms
+64 bytes from 10.10.10.30: icmp_seq=2 ttl=64 time=0.786 ms
 
 --- 10.10.10.30 ping statistics ---
 2 packets transmitted, 2 received, 0% packet loss, time 1000ms
-rtt min/avg/max/mdev = 1.438/1.966/2.495/0.530 ms
+rtt min/avg/max/mdev = 0.786/1.382/1.979/0.597 ms
