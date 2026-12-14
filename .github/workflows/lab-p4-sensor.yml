@@ -8,6 +8,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 330
     steps:
+      - uses: actions/checkout@v4
+
       - name: 00 kvm gate
         run: |
           set +e
@@ -78,7 +80,8 @@ jobs:
             echo "### host-only network for the lab segment"
             VBoxManage hostonlyif create 2>&1 | tail -2
             HONLY=$(VBoxManage list hostonlyifs | awk '/^Name:/{print $2; exit}'); echo "hostonly_if=$HONLY"
-            VBoxManage hostonlyif ipconfig "$HONLY" --ip 10.10.10.1 --netmask 255.255.255.0 2>&1 | tail -2
+            sudo VBoxManage hostonlyif ipconfig "$HONLY" --ip 10.10.10.1 --netmask 255.255.255.0 2>&1 | tail -2
+            sudo ip link set "$HONLY" up 2>&1 | tail -1; ip -brief addr show "$HONLY" 2>&1
             echo "### list hostonlyifs"; VBoxManage list hostonlyifs
             VBoxManage createvm --name 'Ubuntu-Sensor' --ostype Ubuntu24_LTS_64 --register
             VBoxManage modifyvm 'Ubuntu-Sensor' --memory 1536 --cpus 1 --vram 16 --nic1 nat --nic2 hostonly --hostonlyadapter2 "$HONLY" --nicpromisc2 allow-all --graphicscontroller vmsvga
@@ -208,6 +211,14 @@ jobs:
             rget sens /tmp/shot-wireshark-sensor.png screenshots/shot-wireshark-sensor.png
             ls -l screenshots/ 2>&1
           } 2>&1 | tee out/08-wireshark-sensor.txt
+
+      - name: 08b verify the capture exists
+        run: |
+          set +e
+          echo "### artifacts"; ls -lR artifacts screenshots 2>&1 | head -20
+          test -s artifacts/pcaps/part4-sensor.pcap || { echo "### NO SENSOR CAPTURE"; exit 1; }
+          test -s screenshots/shot-wireshark-sensor.png || { echo "### NO WIRESHARK SCREENSHOT"; exit 1; }
+          ls -l artifacts/pcaps/part4-sensor.pcap screenshots/shot-wireshark-sensor.png
 
       - name: 09 manifest and upload
         if: always()
