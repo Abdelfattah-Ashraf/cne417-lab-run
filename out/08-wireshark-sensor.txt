@@ -1,0 +1,46 @@
+### the capture on the sensor
+[rsh sens try 1 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
+[rsh sens try 2 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
+[rsh sens try 3 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
+[rsh sens try 4 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
+[rsh sens try 5 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
+[rsh sens try 6 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+ls: cannot access '/tmp/part4-sensor.pcap': No such file or directory
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+[rsh sens try 1 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
+[rsh sens try 2 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
+[rsh sens try 3 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
+[rsh sens try 4 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
+[rsh sens try 5 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
+[rsh sens try 6 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+=== install
+install_rc=100
+NO_WIRESHARK
+NO_IMPORT
+=== capture file
+ls: cannot access '/tmp/part4-sensor.pcap': No such file or directory
+chmod: cannot access '/tmp/part4-sensor.pcap': No such file or directory
+=== start the virtual display
+=== open the capture
+window=
+/tmp/sens-wireshark.sh: line 30: import: command not found
+shot_rc=127
+ls: cannot access '/tmp/shot-wireshark-sensor.png': No such file or directory
+=== tail of the wireshark log
+/tmp/sens-wireshark.sh: line 18: wireshark: command not found
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+scp: /tmp/shot-wireshark-sensor.png: No such file or directory
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+scp: /tmp/shot-wireshark-sensor.png: No such file or directory
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+scp: /tmp/shot-wireshark-sensor.png: No such file or directory
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+scp: /tmp/shot-wireshark-sensor.png: No such file or directory
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+scp: /tmp/shot-wireshark-sensor.png: No such file or directory
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+scp: /tmp/shot-wireshark-sensor.png: No such file or directory
+[rget sens /tmp/shot-wireshark-sensor.png failed]
+total 0

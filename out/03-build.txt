@@ -1,0 +1,55 @@
+    disable with "--vsys 0 --unit 10 --ignore")
+Successfully imported the appliance.
+kaliname=kali-linux-2026.3-virtualbox-amd64
+convert=0
+### host-only network for the lab segment
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Interface 'vboxnet0' was successfully created
+hostonly_if=vboxnet0
+VBoxManage: error: Code E_ACCESSDENIED (0x80070005) - Access denied (extended info not available)
+VBoxManage: error: Context: "EnableStaticIPConfig(Bstr(pszIp).raw(), Bstr(pszNetmask).raw())" at line 252 of file VBoxManageHostonly.cpp
+vboxnet0         DOWN           
+### list hostonlyifs
+Name:            vboxnet0
+GUID:            effffff9-dae8-4abf-8000-0a0027000000
+DHCP:            Disabled
+IPAddress:       192.168.56.1
+NetworkMask:     255.255.255.0
+IPV6Address:     
+IPV6NetworkMaskPrefixLength: 0
+HardwareAddress: 0a:00:27:00:00:00
+MediumType:      Ethernet
+Wireless:        No
+Status:          Up
+VBoxNetworkName: HostInterfaceNetworking-vboxnet0
+
+Virtual machine 'Ubuntu-Sensor' is created and registered.
+UUID: 6f483da0-be12-4b8c-a3cc-499cb7f7637e
+Settings file: '/home/runner/VirtualBox VMs/Ubuntu-Sensor/Ubuntu-Sensor.vbox'
+"Metasploitable3" {f1272eee-e735-4072-abde-123c492f478a}
+"kali-linux-2026.3-virtualbox-amd64" {2d792251-94c7-41f0-95e5-5ebf008983b2}
+"Ubuntu-Sensor" {6f483da0-be12-4b8c-a3cc-499cb7f7637e}
+### nic2 settings of the three machines
+--- Metasploitable3
+hostonlyadapter2="vboxnet0"
+nic2="hostonly"
+--- kali-linux-2026.3-virtualbox-amd64
+hostonlyadapter2="vboxnet0"
+nic2="hostonly"
+--- Ubuntu-Sensor
+hostonlyadapter2="vboxnet0"
+nic2="hostonly"
+### hostonlyifs after configuration
+Name:            vboxnet0
+GUID:            effffff9-dae8-4abf-8000-0a0027000000
+DHCP:            Disabled
+IPAddress:       192.168.56.1
+NetworkMask:     255.255.255.0
+IPV6Address:     
+IPV6NetworkMaskPrefixLength: 0
+HardwareAddress: 0a:00:27:00:00:00
+MediumType:      Ethernet
+Wireless:        No
+Status:          Up
+VBoxNetworkName: HostInterfaceNetworking-vboxnet0
+

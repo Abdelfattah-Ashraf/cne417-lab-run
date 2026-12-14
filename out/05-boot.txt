@@ -1,0 +1,16 @@
+kaliname=kali-linux-2026.3-virtualbox-amd64
+Waiting for VM "Metasploitable3" to power on...
+VM "Metasploitable3" has been successfully started.
+Waiting for VM "kali-linux-2026.3-virtualbox-amd64" to power on...
+VM "kali-linux-2026.3-virtualbox-amd64" has been successfully started.
+Waiting for VM "Ubuntu-Sensor" to power on...
+VM "Ubuntu-Sensor" has been successfully started.
+### enable ssh inside kali (guest additions)
+[sudo] password for kali: Created symlink '/etc/systemd/system/sshd.service' → '/usr/lib/systemd/system/ssh.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/ssh.service' → '/usr/lib/systemd/system/ssh.service'.
+SSH_OK
+kali ssh up
+"Metasploitable3" {f1272eee-e735-4072-abde-123c492f478a}
+"kali-linux-2026.3-virtualbox-amd64" {2d792251-94c7-41f0-95e5-5ebf008983b2}
+"Ubuntu-Sensor" {6f483da0-be12-4b8c-a3cc-499cb7f7637e}
+try 1 ms3=ok kali=ok ubuntu=ok
