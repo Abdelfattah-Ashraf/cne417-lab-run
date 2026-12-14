@@ -1,22 +1,33 @@
 ### before
-ssh: connect to host 127.0.0.1 port 2222: Connection refused
-ssh: connect to host 127.0.0.1 port 2220: Connection refused
-ssh: connect to host 127.0.0.1 port 2230: Connection refused
+Connection timed out during banner exchange
+Connection to 127.0.0.1 port 2222 timed out
+Connection timed out during banner exchange
+Connection to 127.0.0.1 port 2220 timed out
+Connection timed out during banner exchange
+Connection to 127.0.0.1 port 2230 timed out
 ### copy helper scripts
-ssh: connect to host 127.0.0.1 port 2222: Connection refused
+Connection timed out during banner exchange
+Connection to 127.0.0.1 port 2222 timed out
 lost connection
-ssh: connect to host 127.0.0.1 port 2220: Connection refused
+Connection timed out during banner exchange
+Connection to 127.0.0.1 port 2220 timed out
 lost connection
 ### kali static
-ssh: connect to host 127.0.0.1 port 2222: Connection refused
+Connection timed out during banner exchange
+Connection to 127.0.0.1 port 2222 timed out
 ### ms3 static
-ssh: connect to host 127.0.0.1 port 2220: Connection refused
+Connection timed out during banner exchange
+Connection to 127.0.0.1 port 2220 timed out
 ### sensor addressing (cloud-init netplan)
-ssh: connect to host 127.0.0.1 port 2230: Connection refused
+Connection timed out during banner exchange
+Connection to 127.0.0.1 port 2230 timed out
 ### ping matrix
 --- sensor to kali and target
-ssh: connect to host 127.0.0.1 port 2230: Connection refused
+Connection timed out during banner exchange
+Connection to 127.0.0.1 port 2230 timed out
 --- kali to target and sensor
-ssh: connect to host 127.0.0.1 port 2222: Connection refused
+Connection timed out during banner exchange
+Connection to 127.0.0.1 port 2222 timed out
 --- target to kali and sensor
-ssh: connect to host 127.0.0.1 port 2220: Connection refused
+Connection timed out during banner exchange
+Connection to 127.0.0.1 port 2220 timed out

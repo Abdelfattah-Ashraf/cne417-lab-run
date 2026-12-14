@@ -1,33 +1,21 @@
 [sshd_wait ms3 gave up]
-scripts/sshx.sh: line 7: VBoxManage: command not found
-scripts/sshx.sh: line 7: VBoxManage: command not found
-scripts/sshx.sh: line 7: VBoxManage: command not found
-scripts/sshx.sh: line 7: VBoxManage: command not found
-scripts/sshx.sh: line 7: VBoxManage: command not found
-scripts/sshx.sh: line 7: VBoxManage: command not found
-scripts/sshx.sh: line 7: VBoxManage: command not found
 [sshd_wait kali gave up]
 [sshd_wait sens gave up]
-scripts/sshx.sh: line 7: VBoxManage: command not found
-ssh: connect to host 127.0.0.1 port 2222: Connection refused
+Connection timed out during banner exchange
+Connection to 127.0.0.1 port 2222 timed out
 lost connection
-ssh: connect to host 127.0.0.1 port 2222: Connection refused
+Connection timed out during banner exchange
+Connection to 127.0.0.1 port 2222 timed out
 lost connection
-ssh: connect to host 127.0.0.1 port 2222: Connection refused
+Connection timed out during banner exchange
+Connection to 127.0.0.1 port 2222 timed out
 lost connection
-ssh: connect to host 127.0.0.1 port 2222: Connection refused
+Connection timed out during banner exchange
+Connection to 127.0.0.1 port 2222 timed out
 lost connection
-scripts/sshx.sh: line 7: VBoxManage: command not found
-ssh: connect to host 127.0.0.1 port 2222: Connection refused
+Connection timed out during banner exchange
+Connection to 127.0.0.1 port 2222 timed out
 lost connection
-ssh: connect to host 127.0.0.1 port 2222: Connection refused
+Connection timed out during banner exchange
+Connection to 127.0.0.1 port 2222 timed out
 lost connection
-ssh: connect to host 127.0.0.1 port 2222: Connection refused
-lost connection
-ssh: connect to host 127.0.0.1 port 2222: Connection refused
-lost connection
-### the sensor interface on the host-only segment
-[rsh sens try 5 rc=255: ssh: connect to host 127.0.0.1 port 2230: Connection refused]
-[rsh sens try 6 rc=255: ssh: connect to host 127.0.0.1 port 2230: Connection refused]
-ssh: connect to host 127.0.0.1 port 2230: Connection refused
-### tshark on the sensor
