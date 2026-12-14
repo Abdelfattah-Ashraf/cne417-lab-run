@@ -13,6 +13,7 @@ jobs:
           set +e
           echo "### kvm"; ls -l /dev/kvm 2>&1; egrep -c '(vmx|svm)' /proc/cpuinfo
           if [ ! -e /dev/kvm ]; then echo "### NO KVM on this runner: the three VMs cannot boot in time, stopping here so a fresh runner can be tried"; exit 1; fi
+          sudo chmod 666 /dev/kvm 2>/dev/null; ls -l /dev/kvm
           test -r /dev/kvm -a -w /dev/kvm || { echo "### /dev/kvm not usable by this user"; exit 1; }
 
       - name: 01 host prep
