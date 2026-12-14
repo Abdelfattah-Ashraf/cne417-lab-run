@@ -2,7 +2,8 @@
 # runs on the sensor: open the part 4 capture in Wireshark on a virtual display and screenshot it
 export DEBIAN_FRONTEND=noninteractive
 echo "=== install"
-sudo apt-get install -y --no-install-recommends wireshark xvfb xdotool imagemagick > /tmp/ws-install.log 2>&1
+sudo apt-get update -qq > /tmp/ws-install.log 2>&1
+sudo apt-get install -y --no-install-recommends wireshark tshark xvfb xdotool imagemagick >> /tmp/ws-install.log 2>&1
 echo "install_rc=$?"
 command -v wireshark || echo "NO_WIRESHARK"
 command -v import || echo "NO_IMPORT"

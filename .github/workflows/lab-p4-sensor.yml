@@ -183,13 +183,15 @@ jobs:
             echo "### the sensor interface on the host-only segment"
             rsh sens "ip -brief addr show dev enp0s8; ip -o link show dev enp0s8 | grep -o PROMISC || echo 'no promisc flag'" 2>&1 | tail -3
             echo "### tshark on the sensor"
-            rsh sens "command -v tshark || (echo cne417 | sudo -S DEBIAN_FRONTEND=noninteractive apt-get install -y tshark > /tmp/tshark-install.log 2>&1); command -v tshark" 2>&1 | tail -3
-            rsh sens "echo cne417 | sudo -S pkill -f 'tshark -i enp0s8'; sleep 1; echo cne417 | sudo -S rm -f /tmp/part4-sensor.pcap /tmp/part4-sensor-tshark.log; echo cne417 | sudo -S setsid nohup tshark -i enp0s8 -w /tmp/part4-sensor.pcap -q > /tmp/part4-sensor-tshark.log 2>&1 < /dev/null & sleep 8; echo cne417 | sudo -S pgrep -af 'tshark -i enp0s8' | head -3; echo cne417 | sudo -S ls -l /tmp/part4-sensor.pcap" 2>&1 | tail -5
+            rsh sens "echo cne417 | sudo -S DEBIAN_FRONTEND=noninteractive apt-get update -qq > /tmp/tshark-install.log 2>&1; echo cne417 | sudo -S DEBIAN_FRONTEND=noninteractive apt-get install -y tshark >> /tmp/tshark-install.log 2>&1; command -v tshark; command -v dumpcap" 2>&1 | tail -3
+            rsh sens "echo cne417 | sudo -S rm -f /tmp/part4-sensor.pcap /tmp/part4-sensor-tshark.log /tmp/ts.pid; echo cne417 | sudo -S bash -c 'setsid nohup tshark -i enp0s8 -w /tmp/part4-sensor.pcap -q > /tmp/part4-sensor-tshark.log 2>&1 < /dev/null & echo \$! > /tmp/ts.pid'; sleep 8; echo cne417 | sudo -S cat /tmp/ts.pid; echo cne417 | sudo -S pgrep -a tshark | head -3; echo cne417 | sudo -S ls -l /tmp/part4-sensor.pcap; echo cne417 | sudo -S cat /tmp/part4-sensor-tshark.log | head -3" 2>&1 | tail -8
+            echo "### sshpass on kali (the exfiltration stage needs it)"
+            rput kali /usr/bin/sshpass /tmp/sshpass && rsh kali "echo kali | sudo -S install -m 755 /tmp/sshpass /usr/bin/sshpass; command -v sshpass" 2>&1 | tail -2
             echo "### the attack, run from kali"
             RSH_TIMEOUT=2700 RSH_RETRIES=1 rsh kali 'echo kali | sudo -S bash /tmp/part4.sh' > out/07-part4.txt 2>&1
             echo "attack_rc=$?"
             echo "### stop the sensor capture"
-            rsh sens "echo cne417 | sudo -S pkill -INT -f 'tshark -i enp0s8'; sleep 6; echo cne417 | sudo -S ls -l /tmp/part4-sensor.pcap; echo cne417 | sudo -S chmod a+r /tmp/part4-sensor.pcap; echo cne417 | sudo -S tail -3 /tmp/part4-sensor-tshark.log" 2>&1 | tail -6
+            rsh sens "echo cne417 | sudo -S kill -INT \$(echo cne417 | sudo -S cat /tmp/ts.pid); sleep 8; echo cne417 | sudo -S pgrep -a tshark | head -2; echo cne417 | sudo -S ls -l /tmp/part4-sensor.pcap; echo cne417 | sudo -S chmod a+r /tmp/part4-sensor.pcap; echo cne417 | sudo -S tail -3 /tmp/part4-sensor-tshark.log" 2>&1 | tail -8
             mkdir -p artifacts/pcaps
             rget sens /tmp/part4-sensor.pcap artifacts/pcaps/part4-sensor.pcap
             rget kali /home/kali/cne417/pcaps/part4-custom-attack.pcap artifacts/pcaps/part4-kali.pcap
