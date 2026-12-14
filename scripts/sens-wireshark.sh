@@ -3,10 +3,14 @@
 export DEBIAN_FRONTEND=noninteractive
 echo "=== install"
 sudo apt-get update -qq > /tmp/ws-install.log 2>&1
-sudo apt-get install -y --no-install-recommends wireshark tshark xvfb xdotool imagemagick >> /tmp/ws-install.log 2>&1
+sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends wireshark-qt xvfb xdotool imagemagick >> /tmp/ws-install.log 2>&1
 echo "install_rc=$?"
-command -v wireshark || echo "NO_WIRESHARK"
+sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends wireshark >> /tmp/ws-install2.log 2>&1
+echo "install2_rc=$?"
+command -v wireshark || command -v wireshark-qt || echo "NO_WIRESHARK"
 command -v import || echo "NO_IMPORT"
+apt-cache policy wireshark wireshark-qt 2>&1 | head -14
+echo "--- install log tail"; tail -12 /tmp/ws-install.log; tail -6 /tmp/ws-install2.log
 echo "=== capture file"
 ls -l /tmp/part4-sensor.pcap
 sudo chmod a+r /tmp/part4-sensor.pcap
