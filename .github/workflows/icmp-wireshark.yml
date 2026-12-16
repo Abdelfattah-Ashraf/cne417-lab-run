@@ -32,19 +32,22 @@ jobs:
           echo "window=$WID"
           [ -z "$WID" ] && WID=$(xdotool search --name 'Wireshark' | head -1)
           echo "window2=$WID"
-          xdotool windowactivate "$WID"; xdotool windowsize "$WID" 1270 780; xdotool windowmove "$WID" 0 0
-          sleep 6
+          xdotool windowactivate "$WID"; xdotool windowsize "$WID" 1260 770; xdotool windowmove "$WID" 8 8
+          sleep 5
           import -window root shots/A_initial.png
           echo "geometry: $(xdotool getwindowgeometry "$WID")"
-          # select the first packet in the list
-          xdotool mousemove 300 155 click 1; sleep 3
+          # select frame 3: the first echo request of the ten pings
+          xdotool mousemove 300 158 click 1; sleep 3
           import -window root shots/B_selected.png
-          # expand the protocol tree
-          xdotool mousemove 300 430 click 1; sleep 2
-          xdotool key --clearmodifiers Right Right Right Right Right Right; sleep 2
+          # focus the detail tree and walk down to the ICMP layer, expanding as we go
+          xdotool mousemove 300 470 click 1; sleep 2
+          for k in Right Down Right Down Right Down Right; do xdotool key --clearmodifiers $k; sleep 1; done
+          sleep 2
           import -window root shots/C_expanded.png
           xdotool key --clearmodifiers asterisk; sleep 2
           import -window root shots/D_asterisk.png
+          cp shots/C_expanded.png shots/icmp_wireshark_first_pair.png
+          ls -l shots/
           echo "--- windows"; xdotool search --name '.' 2>/dev/null | while read w; do echo "$w :: $(xdotool getwindowname "$w" 2>/dev/null)"; done
           ls -l shots/
       - name: 09 upload
