@@ -1,0 +1,83 @@
+name: lab9-dnsmasq
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lab9:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: 01 setup the machine
+        run: |
+          set +e
+          mkdir -p screenshots out
+          sudo hostnamectl set-hostname kali
+          hostname
+          id abdelfattah 2>/dev/null || sudo useradd -m -s /bin/bash abdelfattah
+          echo 'abdelfattah:lab9pass' | sudo chpasswd
+          echo 'abdelfattah ALL=(ALL) NOPASSWD:ALL' | sudo tee /etc/sudoers.d/abdelfattah > /dev/null
+          sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y dnsmasq dnsutils network-manager xterm xvfb imagemagick xdotool tmux fonts-dejavu-core
+          echo "dnsmasq=$(dnsmasq --version | head -1)"
+          echo "dig=$(dig -v 2>&1 | head -1)"
+          echo "nmcli=$(nmcli --version)"
+          sudo systemctl start NetworkManager 2>&1 | tail -2
+          sudo systemctl enable dnsmasq 2>&1 | tail -1
+          echo "### hostname and user"; hostname; id abdelfattah
+      - name: 02 drive the terminal and take the screenshots
+        run: |
+          set +e
+          mkdir -p screenshots out
+          pgrep Xvfb >/dev/null || (Xvfb :99 -screen 0 1280x800x24 > /tmp/xvfb.log 2>&1 &)
+          sleep 3
+          sudo -u abdelfattah -H env DISPLAY=:99 xterm -geometry 128x40 -fa 'DejaVu Sans Mono' -fs 11 -bg black -fg white -e tmux new-session -s lab9 -x 128 -y 40 > /tmp/xterm.log 2>&1 &
+          sleep 6
+          sudo -u abdelfattah tmux has-session -t lab9 2>/dev/null || echo "NO TMUX SESSION"
+          sudo -u abdelfattah tmux send-keys -t lab9 'export PS1="\u@\h:\w\$ "; clear' Enter
+          sleep 2
+          step() {
+            NAME=$1; shift
+            echo "=== $NAME: $*" | tee -a out/lab9-commands.log
+            sudo -u abdelfattah tmux send-keys -t lab9 "$*" Enter
+            sleep ${WAIT:-8}
+            DISPLAY=:99 import -window root "screenshots/$NAME.png"
+            { echo "----- $NAME -----"; sudo -u abdelfattah tmux capture-pane -p -t lab9 -S -60; echo; } >> out/lab9-terminal.log
+          }
+          WAIT=25 step lab9_root_01_install 'sudo apt-get install -y dnsmasq dnsutils 2>&1 | tail -12; dnsmasq --version | head -1'
+          WAIT=8 step lab9_root_05_dig_before 'dig +short example.com; echo "--- through the local resolver on 127.0.0.1:"; dig +short example.com @127.0.0.1; echo "--- the resolver in use:"; cat /etc/resolv.conf | grep -v "^#" | head -5'
+          WAIT=8 step lab9_root_02_config 'echo "address=/example.com/10.10.10.66" | sudo tee /etc/dnsmasq.d/lab9.conf; echo "--- the file:"; cat /etc/dnsmasq.d/lab9.conf; echo "--- listen-address:"; grep -h listen-address /etc/dnsmasq.conf /etc/dnsmasq.d/*.conf 2>/dev/null'
+          WAIT=8 step lab9_root_03_systemctl 'sudo systemctl restart dnsmasq; systemctl status dnsmasq --no-pager | head -12'
+          WAIT=10 step lab9_root_04_nmcli 'sudo nmcli con add type dummy ifname dns0 con-name lab9-dns ipv4.method manual ipv4.addresses 10.99.0.1/24 ipv4.dns 127.0.0.1 2>&1; sudo nmcli con mod lab9-dns ipv4.dns "127.0.0.1 8.8.8.8" 2>&1; sudo nmcli con up lab9-dns 2>&1 | tail -3; nmcli -f NAME,DEVICE,TYPE con show; nmcli -f ipv4.method,ipv4.addresses,ipv4.dns con show lab9-dns'
+          WAIT=8 step lab9_root_06_dig_after 'dig +short example.com @127.0.0.1; echo "--- full answer:"; dig example.com @127.0.0.1 | grep -A2 "ANSWER SECTION"'
+          WAIT=8 step lab9_root_07_control 'dig +short example.com @8.8.8.8; echo "--- through the machine resolver (not dnsmasq):"; dig +short example.com; echo "--- dnsmasq is answering only on 127.0.0.1:"; ss -lunp | grep ":53"'
+          echo "### files"; ls -l screenshots/
+      - name: 03 verify the manipulation and write the log
+        run: |
+          set +e
+          {
+            echo "### hostname / user"; hostname; id abdelfattah
+            echo "### dnsmasq config"; cat /etc/dnsmasq.d/lab9.conf
+            echo "### dig through dnsmasq"; dig +short example.com @127.0.0.1
+            echo "### dig through the machine resolver"; dig +short example.com
+            echo "### dig through 8.8.8.8"; dig +short example.com @8.8.8.8
+            echo "### nmcli connection"; nmcli -f NAME,DEVICE,TYPE con show 2>&1; nmcli -f ipv4.dns con show lab9-dns 2>&1
+            echo "### dnsmasq status"; systemctl is-active dnsmasq; systemctl is-enabled dnsmasq
+            echo "### port 53"; ss -lunp | grep ":53"
+          } | tee out/lab9-verification.txt
+      - name: 04 hand the files back
+        if: always()
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" screenshots out 2>/dev/null
+          sudo chmod -R a+r screenshots out 2>/dev/null
+          ls -l screenshots/
+      - name: 09 upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab9
+          path: |
+            screenshots/
+            out/
+          if-no-files-found: warn
