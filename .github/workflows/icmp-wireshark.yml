@@ -36,12 +36,12 @@ jobs:
           sleep 5
           import -window root shots/A_initial.png
           # select frame 3: the first echo request of the ten pings
-          xdotool mousemove 300 158 click 1; sleep 3
+          xdotool mousemove 300 140 click 1; sleep 3
           import -window root shots/B_selected.png
           # expand the ICMP layer by clicking its line in the detail tree
-          xdotool mousemove 300 486 click 1; sleep 3
+          xdotool mousemove 300 486 click --repeat 2 --delay 120 1; sleep 3
           import -window root shots/C_expanded.png
-          xdotool mousemove 200 486 click 1; sleep 1
+          xdotool mousemove 200 486 click --repeat 2 --delay 120 1; sleep 1
           import -window root shots/D_after.png
           cp shots/C_expanded.png shots/icmp_wireshark_first_pair.png
           ls -l shots/
