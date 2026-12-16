@@ -1,0 +1,86 @@
+name: lab10-icmp-route
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lab10:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: 01 build the routed network
+        run: |
+          set +e
+          mkdir -p out
+          sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y tshark
+          docker network create --subnet 192.168.1.0/24 --gateway 192.168.1.254 net1
+          docker network create --subnet 10.10.0.0/24 --gateway 10.10.0.254 net2
+          docker network create --subnet 128.119.245.0/24 --gateway 128.119.245.254 net3
+          docker run -d --name dest --network net3 --cap-add=NET_ADMIN --cap-add=NET_RAW --entrypoint sh nicolaka/netshoot -c 'sleep 1200'
+          docker run -d --name r2 --network net3 --cap-add=NET_ADMIN --cap-add=NET_RAW --entrypoint sh nicolaka/netshoot -c 'sleep 1200'
+          docker network connect net2 r2
+          docker run -d --name r1 --network net2 --cap-add=NET_ADMIN --cap-add=NET_RAW --entrypoint sh nicolaka/netshoot -c 'sleep 1200'
+          docker network connect net1 r1
+          docker run -d --name host --network net1 --cap-add=NET_ADMIN --cap-add=NET_RAW --entrypoint sh nicolaka/netshoot -c 'sleep 1200'
+          sleep 3
+          echo "### interfaces as docker made them"
+          for c in host r1 r2 dest; do echo "--- $c"; docker exec $c ip -brief addr; done
+      - name: 02 address the hosts and the routers
+        run: |
+          set +e
+          {
+            echo "### dest 128.119.245.12"
+            docker exec dest sh -c 'ip addr flush dev eth0; ip addr add 128.119.245.12/24 dev eth0; ip link set eth0 up; ip route add default via 128.119.245.1; ip -brief addr; ip route'
+            echo "### r2: 10.10.0.2 and 128.119.245.1"
+            docker exec r2 sh -c 'ip addr flush dev eth0; ip addr flush dev eth1; ip addr add 128.119.245.1/24 dev eth0; ip addr add 10.10.0.2/24 dev eth1; ip link set eth0 up; ip link set eth1 up; sysctl -w net.ipv4.ip_forward=1; ip route add 192.168.1.0/24 via 10.10.0.1; ip -brief addr; ip route'
+            echo "### r1: 192.168.1.1 and 10.10.0.1"
+            docker exec r1 sh -c 'ip addr flush dev eth0; ip addr flush dev eth1; ip addr add 10.10.0.1/24 dev eth0; ip addr add 192.168.1.1/24 dev eth1; ip link set eth0 up; ip link set eth1 up; sysctl -w net.ipv4.ip_forward=1; ip route add 128.119.245.0/24 via 10.10.0.2; ip -brief addr; ip route'
+            echo "### host: 192.168.1.50 with the gateway 192.168.1.1"
+            docker exec host sh -c 'ip addr flush dev eth0; ip addr add 192.168.1.50/24 dev eth0; ip link set eth0 up; ip route replace default via 192.168.1.1; ip -brief addr; ip route'
+          } 2>&1 | tee out/lab10-network.txt
+      - name: 03 capture the pings and the traceroute
+        run: |
+          set +e
+          docker exec host sh -c 'ping -c 2 -W 2 192.168.1.1 > /tmp/gw.txt 2>&1; ping -c 2 -W 2 128.119.245.12 > /tmp/pre.txt 2>&1; cat /tmp/pre.txt' | tee out/lab10-precheck.txt
+          docker exec host sh -c '
+            tshark -i eth0 -f icmp -w /tmp/icmp-live-capture.pcapng -a duration:90 > /tmp/cap.log 2>&1 &
+            sleep 4
+            ping -c 1 -W 3 128.119.245.12 > /tmp/warmup.txt 2>&1
+            sleep 1
+            ping -c 10 -i 1 -W 3 128.119.245.12 > /tmp/ping.txt 2>&1
+            sleep 1
+            traceroute -n -w 3 -q 1 -m 6 128.119.245.12 > /tmp/traceroute.txt 2>&1
+            sleep 3
+            pkill -INT tshark; sleep 2
+            echo "=== ping"; cat /tmp/ping.txt
+            echo "=== warmup"; cat /tmp/warmup.txt
+            echo "=== traceroute"; cat /tmp/traceroute.txt
+            echo "=== capture log"; cat /tmp/cap.log
+            ls -l /tmp/icmp-live-capture.pcapng
+          ' | tee out/lab10-run.txt
+          docker cp host:/tmp/icmp-live-capture.pcapng ./icmp-live-capture.pcapng; echo "cp_rc=$?"
+          ls -l icmp-live-capture.pcapng; file icmp-live-capture.pcapng; capinfos icmp-live-capture.pcapng | head -10
+      - name: 04 tshark summary
+        run: |
+          set +e
+          {
+            echo "### every icmp frame"
+            tshark -r icmp-live-capture.pcapng -Y icmp -T fields -e frame.number -e frame.time_relative -e ip.src -e ip.dst -e icmp.type -e icmp.seq -e icmp.ident 2>&1 | head -60
+            echo "### counts"
+            echo "requests: $(tshark -r icmp-live-capture.pcapng -Y 'icmp.type==8' 2>/dev/null | wc -l)"
+            echo "replies:  $(tshark -r icmp-live-capture.pcapng -Y 'icmp.type==0' 2>/dev/null | wc -l)"
+            echo "time exceeded: $(tshark -r icmp-live-capture.pcapng -Y 'icmp.type==11' 2>/dev/null | wc -l)"
+            echo "### protocol hierarchy"
+            tshark -r icmp-live-capture.pcapng -q -z io,phs 2>&1 | head -12
+          } | tee out/lab10-tshark.txt
+      - name: 09 upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab10
+          path: |
+            icmp-live-capture.pcapng
+            out/
+          if-no-files-found: warn
