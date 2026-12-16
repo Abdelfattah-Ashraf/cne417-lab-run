@@ -24,7 +24,7 @@ jobs:
           echo "dig=$(dig -v 2>&1 | head -1)"
           echo "nmcli=$(nmcli --version)"
           sudo mkdir -p /etc/NetworkManager/conf.d
-          printf '[keyfile]\nunmanaged-devices=none\n' | sudo tee /etc/NetworkManager/conf.d/99-lab.conf
+          printf '[main]\ndns=none\n\n[keyfile]\nunmanaged-devices=none\n' | sudo tee /etc/NetworkManager/conf.d/99-lab.conf
           sudo systemctl restart NetworkManager 2>&1 | tail -2
           sleep 4; systemctl is-active NetworkManager
           sudo systemctl enable dnsmasq 2>&1 | tail -1
