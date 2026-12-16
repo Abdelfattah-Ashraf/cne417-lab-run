@@ -1,0 +1,56 @@
+name: icmp-wireshark
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  shot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: 01 install wireshark and a display
+        run: |
+          set +e
+          mkdir -p shots
+          echo "wireshark-common wireshark-common/install-setuid boolean true" | sudo debconf-set-selections
+          sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y wireshark xvfb openbox xdotool imagemagick x11-utils
+          wireshark --version | head -2
+      - name: 02 open the capture and screenshot it
+        run: |
+          set +e
+          PCAP=$PWD/lab10/icmp-live-capture.pcapng
+          ls -l "$PCAP"
+          Xvfb :99 -screen 0 1280x800x24 > /tmp/xvfb.log 2>&1 &
+          sleep 3
+          export DISPLAY=:99
+          openbox > /tmp/openbox.log 2>&1 &
+          sleep 2
+          wireshark -o "gui.window_title:icmp-live-capture.pcapng" -Y icmp "$PCAP" > /tmp/ws.log 2>&1 &
+          for i in $(seq 1 20); do sleep 3; WID=$(xdotool search --name 'icmp-live-capture' 2>/dev/null | head -1); [ -n "$WID" ] && break; done
+          echo "window=$WID"
+          [ -z "$WID" ] && WID=$(xdotool search --name 'Wireshark' | head -1)
+          echo "window2=$WID"
+          xdotool windowactivate "$WID"; xdotool windowsize "$WID" 1270 780; xdotool windowmove "$WID" 0 0
+          sleep 6
+          import -window root shots/A_initial.png
+          echo "geometry: $(xdotool getwindowgeometry "$WID")"
+          # select the first packet in the list
+          xdotool mousemove 300 155 click 1; sleep 3
+          import -window root shots/B_selected.png
+          # expand the protocol tree
+          xdotool mousemove 300 430 click 1; sleep 2
+          xdotool key --clearmodifiers Right Right Right Right Right Right; sleep 2
+          import -window root shots/C_expanded.png
+          xdotool key --clearmodifiers asterisk; sleep 2
+          import -window root shots/D_asterisk.png
+          echo "--- windows"; xdotool search --name '.' 2>/dev/null | while read w; do echo "$w :: $(xdotool getwindowname "$w" 2>/dev/null)"; done
+          ls -l shots/
+      - name: 09 upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: icmp-wireshark
+          path: shots/
+          if-no-files-found: warn
