@@ -1,0 +1,57 @@
+name: icmp-capture
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: 01 install the capture tools
+        run: |
+          set +e
+          echo "wireshark-common wireshark-common/install-setuid boolean true" | sudo debconf-set-selections
+          sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y tshark tcpdump
+          tshark --version | head -2; tcpdump --version 2>&1 | head -2
+      - name: 02 capture a live ping
+        run: |
+          set +e
+          mkdir -p out
+          echo "### interfaces"; ip -brief addr
+          IFACE=$(ip route | awk '/^default/{print $5; exit}'); GW=$(ip route | awk '/^default/{print $3; exit}')
+          echo "iface=$IFACE gateway=$GW"
+          echo "### start the capture"
+          sudo tshark -i "$IFACE" -f icmp -w "$PWD/icmp-live-capture.pcapng" -a duration:25 > out/capture.log 2>&1 &
+          TS=$!
+          sleep 4
+          echo "### the ping session"
+          ping -c 5 -i 1 "$GW" | tee out/ping-gateway.txt
+          ping -c 3 -i 1 1.1.1.1 | tee out/ping-internet.txt
+          wait $TS
+          echo "capture_rc=$?"
+          ls -l icmp-live-capture.pcapng
+          echo "### file type"; file icmp-live-capture.pcapng; capinfos icmp-live-capture.pcapng | head -12
+      - name: 03 confirm the echo requests and replies
+        run: |
+          set +e
+          {
+            echo "### all ICMP packets"
+            tshark -r icmp-live-capture.pcapng -Y icmp -T fields -e frame.number -e frame.time_relative -e ip.src -e ip.dst -e icmp.type -e icmp.seq -e data.len 2>&1 | head -40
+            echo "### counts"
+            echo "echo requests: $(tshark -r icmp-live-capture.pcapng -Y 'icmp.type==8' 2>/dev/null | wc -l)"
+            echo "echo replies:  $(tshark -r icmp-live-capture.pcapng -Y 'icmp.type==0' 2>/dev/null | wc -l)"
+            echo "### summary"
+            tshark -r icmp-live-capture.pcapng -q -z io,phs 2>&1 | head -20
+          } | tee out/tshark-summary.txt
+      - name: 09 upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: icmp-capture
+          path: |
+            icmp-live-capture.pcapng
+            out/
+          if-no-files-found: warn
