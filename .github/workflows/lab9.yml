@@ -32,7 +32,7 @@ jobs:
           mkdir -p screenshots out
           pgrep Xvfb >/dev/null || (Xvfb :99 -screen 0 1280x800x24 > /tmp/xvfb.log 2>&1 &)
           sleep 3
-          sudo -u abdelfattah -H env DISPLAY=:99 xterm -geometry 128x40 -fa 'DejaVu Sans Mono' -fs 11 -bg black -fg white -e tmux new-session -s lab9 -x 128 -y 40 > /tmp/xterm.log 2>&1 &
+          sudo -u abdelfattah -H env DISPLAY=:99 xterm -geometry 158x42 -fa 'DejaVu Sans Mono' -fs 10 -bg black -fg white -e tmux new-session -s lab9 -x 158 -y 42 > /tmp/xterm.log 2>&1 &
           sleep 6
           sudo -u abdelfattah tmux has-session -t lab9 2>/dev/null || echo "NO TMUX SESSION"
           sudo -u abdelfattah tmux send-keys -t lab9 'export PS1="\u@\h:\w\$ "; clear' Enter
@@ -40,6 +40,7 @@ jobs:
           step() {
             NAME=$1; shift
             echo "=== $NAME: $*" | tee -a out/lab9-commands.log
+            sudo -u abdelfattah tmux send-keys -t lab9 'clear' Enter; sleep 1
             sudo -u abdelfattah tmux send-keys -t lab9 "$*" Enter
             sleep ${WAIT:-8}
             DISPLAY=:99 import -window root "screenshots/$NAME.png"
@@ -48,7 +49,7 @@ jobs:
           WAIT=25 step lab9_root_01_install 'sudo apt-get install -y dnsmasq dnsutils 2>&1 | tail -12; dnsmasq --version | head -1'
           WAIT=8 step lab9_root_02_config 'printf "listen-address=127.0.0.1\\nbind-interfaces\\nno-resolv\\nserver=8.8.8.8\\n" | sudo tee /etc/dnsmasq.d/lab9.conf; echo "--- the file:"; cat /etc/dnsmasq.d/lab9.conf'
           WAIT=8 step lab9_root_03_systemctl 'sudo systemctl restart dnsmasq; systemctl status dnsmasq --no-pager | head -10; ss -lunp | grep ":53"'
-          WAIT=10 step lab9_root_04_nmcli 'sudo nmcli con add type dummy ifname dns0 con-name lab9-dns ipv4.method manual ipv4.addresses 10.99.0.1/24 ipv4.dns 127.0.0.1 2>&1; sudo nmcli con mod lab9-dns ipv4.dns "127.0.0.1 8.8.8.8" 2>&1; sudo nmcli con up lab9-dns 2>&1 | tail -3; nmcli -f NAME,DEVICE,TYPE con show; nmcli -f ipv4.method,ipv4.addresses,ipv4.dns con show lab9-dns'
+          WAIT=14 step lab9_root_04_nmcli 'sudo nmcli con add type dummy ifname dns0 con-name lab9-dns ipv4.method manual ipv4.addresses 10.99.0.1/24 ipv4.dns 127.0.0.1 2>&1; sudo nmcli con mod lab9-dns ipv4.dns "127.0.0.1 8.8.8.8" 2>&1; sudo nmcli dev set dns0 managed yes 2>&1; sudo nmcli con up lab9-dns 2>&1 | tail -3; nmcli -f NAME,DEVICE,TYPE con show; nmcli -f ipv4.method,ipv4.addresses,ipv4.dns con show lab9-dns'
           WAIT=8 step lab9_root_05_dig_before 'echo "--- through dnsmasq on 127.0.0.1 (before the change):"; dig +short example.com @127.0.0.1; echo "--- through the machine resolver:"; dig +short example.com'
           WAIT=12 step lab9_root_06_dig_after 'echo "address=/example.com/10.10.10.66" | sudo tee -a /etc/dnsmasq.d/lab9.conf; sudo systemctl restart dnsmasq; echo "--- through dnsmasq on 127.0.0.1 (after the change):"; dig +short example.com @127.0.0.1; echo "--- the answer section:"; dig example.com @127.0.0.1 | grep -A2 "ANSWER SECTION"'
           WAIT=8 step lab9_root_07_control 'echo "--- the real resolver, untouched:"; dig +short example.com @8.8.8.8; echo "--- through the machine resolver:"; dig +short example.com; echo "--- who answers on 53:"; ss -lunp | grep ":53"'
