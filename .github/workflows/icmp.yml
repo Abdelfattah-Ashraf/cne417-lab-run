@@ -24,14 +24,19 @@ jobs:
           IFACE=$(ip route | awk '/^default/{print $5; exit}'); GW=$(ip route | awk '/^default/{print $3; exit}')
           echo "iface=$IFACE gateway=$GW"
           echo "### start the capture"
-          sudo tshark -i "$IFACE" -f icmp -w "$PWD/icmp-live-capture.pcapng" -a duration:25 > out/capture.log 2>&1 &
+          sudo tshark -i any -f icmp -w /tmp/icmp-live-capture.pcapng -a duration:30 > out/capture.log 2>&1 &
           TS=$!
           sleep 4
           echo "### the ping session"
           ping -c 5 -i 1 "$GW" | tee out/ping-gateway.txt
+          ping -c 5 -i 1 168.63.129.16 | tee out/ping-azure.txt
           ping -c 3 -i 1 1.1.1.1 | tee out/ping-internet.txt
+          echo "### a guaranteed local pair as well"
+          ping -c 2 -i 1 127.0.0.1 | tee out/ping-loopback.txt
           wait $TS
           echo "capture_rc=$?"
+          sudo cp /tmp/icmp-live-capture.pcapng "$PWD/icmp-live-capture.pcapng"; echo "copy_rc=$?"
+          sudo chown "$(id -u):$(id -g)" "$PWD/icmp-live-capture.pcapng"
           ls -l icmp-live-capture.pcapng
           echo "### file type"; file icmp-live-capture.pcapng; capinfos icmp-live-capture.pcapng | head -12
       - name: 03 confirm the echo requests and replies
