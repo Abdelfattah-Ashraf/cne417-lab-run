@@ -23,7 +23,10 @@ jobs:
           echo "dnsmasq=$(dnsmasq --version | head -1)"
           echo "dig=$(dig -v 2>&1 | head -1)"
           echo "nmcli=$(nmcli --version)"
-          sudo systemctl start NetworkManager 2>&1 | tail -2
+          sudo mkdir -p /etc/NetworkManager/conf.d
+          printf '[keyfile]\nunmanaged-devices=none\n' | sudo tee /etc/NetworkManager/conf.d/99-lab.conf
+          sudo systemctl restart NetworkManager 2>&1 | tail -2
+          sleep 4; systemctl is-active NetworkManager
           sudo systemctl enable dnsmasq 2>&1 | tail -1
           echo "### hostname and user"; hostname; id abdelfattah
       - name: 02 drive the terminal and take the screenshots
@@ -49,7 +52,7 @@ jobs:
           WAIT=25 step lab9_root_01_install 'sudo apt-get install -y dnsmasq dnsutils 2>&1 | tail -12; dnsmasq --version | head -1'
           WAIT=8 step lab9_root_02_config 'printf "listen-address=127.0.0.1\\nbind-interfaces\\nno-resolv\\nserver=8.8.8.8\\n" | sudo tee /etc/dnsmasq.d/lab9.conf; echo "--- the file:"; cat /etc/dnsmasq.d/lab9.conf'
           WAIT=8 step lab9_root_03_systemctl 'sudo systemctl restart dnsmasq; systemctl status dnsmasq --no-pager | head -10; ss -lunp | grep ":53"'
-          WAIT=14 step lab9_root_04_nmcli 'sudo nmcli con add type dummy ifname dns0 con-name lab9-dns ipv4.method manual ipv4.addresses 10.99.0.1/24 ipv4.dns 127.0.0.1 2>&1; sudo nmcli con mod lab9-dns ipv4.dns "127.0.0.1 8.8.8.8" 2>&1; sudo nmcli dev set dns0 managed yes 2>&1; sudo nmcli con up lab9-dns 2>&1 | tail -3; nmcli -f NAME,DEVICE,TYPE con show; nmcli -f ipv4.method,ipv4.addresses,ipv4.dns con show lab9-dns'
+          WAIT=16 step lab9_root_04_nmcli 'sudo ip link add dns0 type dummy 2>&1; sudo nmcli dev set dns0 managed yes 2>&1; sudo nmcli con add type dummy ifname dns0 con-name lab9-dns ipv4.method manual ipv4.addresses 10.99.0.1/24 ipv4.dns 127.0.0.1 2>&1; sudo nmcli con mod lab9-dns ipv4.dns "127.0.0.1 8.8.8.8" 2>&1; sudo nmcli con up lab9-dns 2>&1 | tail -3; nmcli -f NAME,DEVICE,TYPE,STATE con show; nmcli -f ipv4.method,ipv4.addresses,ipv4.dns con show lab9-dns; nmcli dev status'
           WAIT=8 step lab9_root_05_dig_before 'echo "--- through dnsmasq on 127.0.0.1 (before the change):"; dig +short example.com @127.0.0.1; echo "--- through the machine resolver:"; dig +short example.com'
           WAIT=12 step lab9_root_06_dig_after 'echo "address=/example.com/10.10.10.66" | sudo tee -a /etc/dnsmasq.d/lab9.conf; sudo systemctl restart dnsmasq; echo "--- through dnsmasq on 127.0.0.1 (after the change):"; dig +short example.com @127.0.0.1; echo "--- the answer section:"; dig example.com @127.0.0.1 | grep -A2 "ANSWER SECTION"'
           WAIT=8 step lab9_root_07_control 'echo "--- the real resolver, untouched:"; dig +short example.com @8.8.8.8; echo "--- through the machine resolver:"; dig +short example.com; echo "--- who answers on 53:"; ss -lunp | grep ":53"'
